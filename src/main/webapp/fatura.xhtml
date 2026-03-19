@@ -1,0 +1,129 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="jakarta.faces.html"
+      xmlns:f="jakarta.faces.core"
+      xmlns:p="http://primefaces.org/ui">
+
+<h:head>
+    <title>Financeiro | Centro Médico</title>
+    <h:outputStylesheet library="webjars" name="primeflex/3.3.1/primeflex.min.css" />
+    <h:outputStylesheet name="css/fatura.css" />
+</h:head>
+
+<h:body style="background-color: var(--surface-ground); padding: 1.5rem;">
+    <h:form id="formFatura">
+        <p:growl id="msgs" showDetail="true" />
+
+        <div class="grid mb-4">
+            <div class="col-12 md:col-4">
+                <div class="stats-card shadow-1">
+                    <i class="pi pi-wallet stats-icon"></i>
+                    <div>
+                        <span class="text-secondary block mb-1">Total a Receber</span>
+                        <h3 class="m-0">R$ 15.420,00</h3>
+                    </div>
+                </div>
+            </div>
+            <div class="col-12 md:col-4">
+                <div class="stats-card shadow-1">
+                    <i class="pi pi-check-circle stats-icon" style="color: #0288d1; background: #e1f5fe;"></i>
+                    <div>
+                        <span class="text-secondary block mb-1">Recebido (Mês)</span>
+                        <h3 class="m-0">R$ 8.950,00</h3>
+                    </div>
+                </div>
+            </div>
+            <div class="col-12 md:col-4">
+                <div class="stats-card shadow-1">
+                    <i class="pi pi-exclamation-circle stats-icon" style="color: #c62828; background: #ffebee;"></i>
+                    <div>
+                        <span class="text-secondary block mb-1">Inadimplência</span>
+                        <h3 class="m-0">2.4%</h3>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="card card-financeiro surface-card p-4 shadow-2 border-round">
+            <div class="flex justify-content-between align-items-center mb-4">
+                <div>
+                    <h2 class="m-0 text-900">Controle de Faturamento</h2>
+                    <p class="text-secondary m-0">Gerencie pagamentos e emissão de recibos</p>
+                </div>
+                <p:commandButton value="Nova Fatura Manual" icon="pi pi-plus" 
+                                 actionListener="#{faturaBean.faturas}" 
+                                 oncomplete="PF('dlgFatura').show()"
+                                 styleClass="ui-button-success" />
+            </div>
+
+            <p:dataTable id="dt-faturas" value="#{faturaBean.faturas}" var="f" 
+                         widgetVar="dtFaturas" stripedRows="true" paginator="true" rows="10"
+                         paginatorPosition="bottom" emptyMessage="Nenhuma fatura encontrada.">
+
+                <p:column headerText="Vencimento" sortBy="#{f.dataVencimento}" width="120">
+                    <h:outputText value="#{f.dataVencimento}">
+                        <f:convertDateTime type="localDate" pattern="dd/MM/yyyy" />
+                    </h:outputText>
+                </p:column>
+
+                <p:column headerText="Paciente" sortBy="#{f.consulta.paciente.nome}" filterBy="#{f.consulta.paciente.nome}">
+                    <h:outputText value="#{f.consulta.paciente.nome}" styleClass="font-bold" />
+                </p:column>
+
+                <p:column headerText="Valor Total" width="150">
+                    <h:outputText value="#{f.valorTotal}" styleClass="valor-total">
+                        <f:convertNumber type="currency" currencySymbol="R$" locale="pt_BR" />
+                    </h:outputText>
+                </p:column>
+
+                <p:column headerText="Status" style="text-align: center" width="130">
+                    <span class="status-badge status-#{f.status.styleClass}">
+                        #{f.status}
+                    </span>
+                </p:column>
+
+                <p:column headerText="Ações" width="200" style="text-align: center">
+                    <p:commandButton icon="pi pi-money-bill" value="Pagar"
+                                     styleClass="ui-button-success ui-button-sm mr-2"
+                                     rendered="#{f.status eq 'PENDENTE'}"
+                                     actionListener="#{faturaBean.registrarPagamento(f)}"
+                                     update="formFatura:dt-faturas formFatura:msgs" />
+                    
+                    <p:button icon="pi pi-list" styleClass="ui-button-info ui-button-flat ui-button-rounded"
+                              outcome="itemfatura" title="Detalhes/Itens">
+                        <f:param name="faturaId" value="#{f.id}" />
+                    </p:button>
+
+                    <p:commandButton icon="pi pi-print" styleClass="ui-button-secondary ui-button-flat ui-button-rounded"
+                                     title="Imprimir Recibo" />
+                </p:column>
+            </p:dataTable>
+        </div>
+    </h:form>
+
+    <p:dialog header="Emitir Fatura Manual" widgetVar="dlgFatura" modal="true" responsive="true" width="400">
+        <h:form id="formNovaFatura">
+            <div class="ui-fluid">
+                <div class="field mb-3">
+                    <p:outputLabel for="venc" value="Data de Vencimento" styleClass="font-bold" />
+                    <p:datePicker id="venc" value="#{faturaBean.fatura.dataVencimento}" 
+                                  pattern="dd/MM/yyyy" mask="true" required="true">
+                        <f:convertDateTime type="localDate" pattern="dd/MM/yyyy" />
+                    </p:datePicker>
+                </div>
+                <div class="field mb-3">
+                    <p:outputLabel for="val" value="Valor Inicial" styleClass="font-bold" />
+                    <p:inputNumber id="val" value="#{faturaBean.fatura.valorTotal}" 
+                                   symbol="R$ " decimalSeparator="," thousandSeparator="." required="true" />
+                </div>
+            </div>
+            <div class="flex justify-content-end mt-4">
+                <p:commandButton value="Gerar Fatura" actionListener="#{faturaBean.registrarPagamento(f)}" 
+                                 update=":formFatura:dt-faturas :formFatura:msgs"
+                                 oncomplete="if(!args.validationFailed) PF('dlgFatura').hide()" />
+            </div>
+        </h:form>
+    </p:dialog>
+</h:body>
+</html>

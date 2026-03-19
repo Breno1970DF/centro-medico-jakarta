@@ -1,0 +1,29 @@
+/* Layout da Recepção */
+.card-header-recepcao {
+    background: linear-gradient(90deg, #4b6cb7 0%, #182848 100%);
+    color: white;
+    padding: 2rem;
+    border-radius: 12px 12px 0 0;
+}
+
+.field-label {
+    font-weight: 700;
+    color: #2c3e50;
+    font-size: 0.9rem;
+    margin-bottom: 0.5rem;
+    display: block;
+}
+
+.ui-inputfield {
+    padding: 0.75rem !important;
+    border-radius: 6px !important;
+}
+
+.badge-turno {
+    padding: 0.4rem 0.8rem;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    background-color: #e0e7ff;
+    color: #4338ca;
+    font-weight: bold;
+}

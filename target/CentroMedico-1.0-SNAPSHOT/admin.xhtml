@@ -1,0 +1,120 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="jakarta.faces.html"
+      xmlns:f="jakarta.faces.core"
+      xmlns:p="http://primefaces.org/ui">
+
+    <h:head>
+        <title>Gestão Administrativa | Centro Médico</title>
+        <h:outputStylesheet library="webjars" name="primeflex/3.3.1/primeflex.min.css" />
+        <h:outputStylesheet name="css/admin.css" />
+    </h:head>
+
+    <h:body style="background-color: var(--surface-ground); padding: 2rem;">
+        <h:form id="formAdmin">
+            <p:growl id="msgs" showDetail="true" />
+
+            <div class="card card-admin surface-card p-4 shadow-2 border-round">
+                <div class="flex justify-content-between align-items-center mb-4">
+                    <h2 class="m-0 text-700">Equipe Administrativa</h2>
+                    <p:commandButton value="Novo Colaborador" icon="pi pi-plus" 
+                                     actionListener="#{administrativoBean.novo()}" 
+                                     oncomplete="PF('dlgAdmin').show()" update=":formAdmin:dlg-cont"
+                                     styleClass="btn-new shadow-2" />
+                </div>
+
+                <p:dataTable id="dt-admin" value="#{administrativoBean.lista}" var="adm" 
+                             stripedRows="true" paginator="true" rows="10" paginatorPosition="bottom">
+
+                    <p:column headerText="Nome" sortBy="#{adm.nome}">
+                        <h:outputText value="#{adm.nome}" styleClass="font-medium" />
+                    </p:column>
+
+                    <p:column headerText="Setor" sortBy="#{adm.departamento}">
+                        <p:tag value="#{adm.departamento}" severity="info" />
+                    </p:column>
+
+                    <p:column headerText="Ramal" width="100">
+                        <h:outputText value="#{adm.telefone}" />
+                    </p:column>
+
+                    <p:column headerText="Ações" width="100" style="text-align: center">
+                        <p:commandButton icon="pi pi-pencil" styleClass="ui-button-flat ui-button-rounded"
+                                         actionListener="#{administrativoBean.prepararEdicao(adm)}"
+                                         update=":formAdmin:dlg-cont" oncomplete="PF('dlgAdmin').show()" />
+                    </p:column>
+                </p:dataTable>
+            </div>
+
+            <p:dialog header="Dados do Administrativo" widgetVar="dlgAdmin" modal="true" 
+                      responsive="true" width="500" showEffect="fade">
+                <p:outputPanel id="dlg-cont" class="ui-fluid">
+                    <div class="grid">
+                        <div class="col-12 field">
+                            <p:outputLabel for="nome" value="Nome Completo" styleClass="label-bold" />
+                            <p:inputText id="nome" value="#{administrativoBean.administrativo.nome}" required="true" />
+                        </div>
+
+                        <div class="col-12 md:col-6 field">
+                            <p:outputLabel for="cpf" value="CPF" styleClass="label-bold" />
+                            <p:inputMask id="cpf" 
+                                         value="#{administrativoBean.administrativo.cpf}" 
+                                         mask="999.999.999-99" 
+                                         validateMask="true"
+                                         required="true"
+                                         requiredMessage="O CPF é obrigatório!">
+                                <p:ajax event="blur" process="@this" update="@this" />
+                            </p:inputMask>
+                            <p:message for="cpf" />
+                        </div>
+
+                        <div class="col-12 md:col-6 field">
+                            <p:outputLabel for="setor" value="Setor / Departamento" styleClass="label-bold" />
+                            <p:selectOneMenu id="setor" value="#{administrativoBean.administrativo.departamento}">
+                                <f:selectItem itemLabel="Recepção" itemValue="RECEPCAO" />
+                                <f:selectItem itemLabel="Faturamento" itemValue="FATURAMENTO" />
+                                <f:selectItem itemLabel="RH" itemValue="RH" />
+                                <f:selectItem itemLabel="Diretoria" itemValue="DIRETORIA" />
+                            </p:selectOneMenu>
+                        </div>
+
+                        <div class="col-12 md:col-6 field">
+                            <p:outputLabel for="ramal" value="Ramal Interno" styleClass="label-bold" />
+                            <p:inputMask id="ramal" value="#{administrativoBean.administrativo.telefone}" mask="9999" />
+                        </div>
+
+                        <div class="col-12 md:col-6 field">
+                            <p:outputLabel for="sal" value="Salário" styleClass="label-bold" />
+                            <p:inputNumber id="sal" value="#{administrativoBean.administrativo.salario}" 
+                                           symbol="R$ " decimalSeparator="," thousandSeparator="." />
+                        </div>
+
+                        <div class="col-12 field">
+                            <p:outputLabel for="matricula" value="Matricula" styleClass="label-bold" />
+                            <p:inputText id="matricula" value="#{administrativoBean.administrativo.matricula}" required="true" />
+                        </div>
+
+                        <div class="field col-12 md:col-4">
+                            <p:outputLabel for="nascimento" value="Data Admissao" styleClass="font-bold" />
+                            <p:datePicker id="nascimento" value="#{administrativoBean.administrativo.dataAdmissao}" 
+                                          pattern="dd/MM/yyyy"
+                                          yearNavigator="true" 
+                                          monthNavigator="true"
+                                          mask="true">
+                                <f:convertDateTime type="localDate" pattern="dd/MM/yyyy" />
+                            </p:datePicker>
+                        </div>
+                    </div>
+                </p:outputPanel>
+
+                <f:facet name="footer">
+                    <p:commandButton value="Salvar" icon="pi pi-save" 
+                                     actionListener="#{administrativoBean.salvar()}" 
+                                     update="dt-admin msgs dlg-cont" 
+                                     oncomplete="if(!args.validationFailed) PF('dlgAdmin').hide()" />
+                </f:facet>
+            </p:dialog>
+        </h:form>
+    </h:body>
+</html>

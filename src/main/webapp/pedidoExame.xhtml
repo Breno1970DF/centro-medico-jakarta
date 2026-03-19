@@ -1,0 +1,79 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="jakarta.faces.html"
+      xmlns:f="jakarta.faces.core"
+      xmlns:p="primefaces">
+    
+    <f:view contentType="text/html">
+    <f:metadata>
+        <f:viewParam name="consultaId" value="#{pedidoExameBean.consultaId}" />
+        <f:viewAction action="#{pedidoExameBean.inicializar()}" />
+    </f:metadata>
+   
+       
+    
+
+    <h:head>
+        <title>Pedido de Exames | Centro Médico</title>
+        <h:outputStylesheet library="webjars" name="primeflex/3.3.1/primeflex.min.css" />
+        <h:outputStylesheet name="css/pedido_exame.css" />
+    </h:head>
+
+    <h:body style="background-color: var(--surface-ground); padding: 2rem;">
+        <h:form id="formExame">
+            <p:growl id="msgs" showDetail="true" />
+
+            <div class="surface-card p-4 shadow-2 border-round card-exame">
+                <div class="flex justify-content-between align-items-center mb-4">
+                    <h2 class="m-0 text-700">Solicitação de Exames Diagnósticos</h2>
+                    <p:chip label="Paciente: #{pedidoExameBean.pacient}" icon="pi pi-user" />
+                </div>
+
+                <div class="grid ui-fluid">
+                    <div class="col-12 md:col-6 field">
+                        <p:outputLabel for="tipo" value="Tipo de Exame" styleClass="font-bold" />
+                        <p:selectOneMenu id="tipo" value="#{pedidoExameBean.pedido.justificativa}" 
+                                         converter="entityConverter" required="true">
+                            <f:selectItem itemLabel="Selecione o Exame..." itemValue="" />
+                            <f:selectItems value="#{tipoExameBean.lista}" var="t" 
+                                           itemLabel="#{t.nome}" itemValue="#{t}" />
+                        </p:selectOneMenu>
+                    </div>
+
+                    <div class="col-12 md:col-6 field">
+                        <p:outputLabel for="urgencia" value="Prioridade" styleClass="font-bold" />
+                        <p:selectOneButton id="urgencia" value="#{pedidoExameBean.pedido.urgente}">
+                            <f:selectItem itemLabel="Normal" itemValue="NORMAL" />
+                            <f:selectItem itemLabel="Urgente" itemValue="URGENTE" />
+                        </p:selectOneButton>
+                    </div>
+
+                    <div class="col-12 field">
+                        <p:outputLabel for="obs" value="Justificativa Clínica / Orientações" styleClass="font-bold" />
+                        <p:inputTextarea id="obs" value="#{pedidoExameBean.pedido.justificativa}" 
+                                         rows="3" placeholder="Jejum de 12 horas, suspeita de..." />
+                    </div>
+                </div>
+
+                <div class="flex justify-content-end gap-2">
+                    <p:commandButton value="Limpar" icon="pi pi-refresh" styleClass="ui-button-flat" />
+                    <p:commandButton value="Emitir Pedido" icon="pi pi-print" 
+                                     actionListener="#{pedidoExameBean.salvar()}" 
+                                     update="formExame" styleClass="ui-button-help shadow-2" />
+                </div>
+
+                <p:divider align="left" styleClass="my-5">
+                    <div class="inline-flex align-items-center">
+                        <i class="pi pi-history mr-2"></i>
+                        <b>Histórico de Pedidos</b>
+                    </div>
+                </p:divider>
+
+                
+            </div>
+        </h:form>
+    </h:body>
+</f:view>
+    
+</html>

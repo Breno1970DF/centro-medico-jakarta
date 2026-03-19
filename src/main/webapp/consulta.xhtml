@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="jakarta.faces.html"
+      xmlns:f="jakarta.faces.core"
+      xmlns:p="http://primefaces.org/ui">
+
+    <h:head>
+        <title>Agendamento | Centro Médico</title>
+        <h:outputStylesheet library="webjars" name="primeflex/3.3.1/primeflex.min.css" />
+        <h:outputStylesheet name="css/recepcao.css" />
+    </h:head>
+
+    <h:body style="background-color: var(--surface-ground); padding: 1.5rem;">
+        <h:form id="formConsulta">
+            <p:growl id="msgs" showDetail="true" />
+
+            <div class="card-recepcao surface-card p-4 shadow-2 border-round mb-4 flex justify-content-between align-items-center">
+                <h2 class="m-0"><i class="pi pi-calendar-plus mr-2 text-blue-500"></i>Novo Agendamento</h2>
+                <p:commandButton value="Marcar Consulta" icon="pi pi-plus" 
+                                 actionListener="#{consultaBean.novo()}" 
+                                 oncomplete="PF('dlgConsulta').show()" update="dialog-cont" />
+            </div>
+
+            <p:dataTable value="#{consultaBean.consultas}" var="c" stripedRows="true" paginator="true" rows="10">
+                <p:column headerText="Data/Hora" sortBy="#{c.dataHora}">
+                    <h:outputText value="#{c.dataHora}"></h:outputText>
+                </p:column>
+                <p:column headerText="Paciente">#{c.paciente.nome}</p:column>
+                <p:column headerText="Médico">#{c.medico.nome}</p:column>
+                <p:column headerText="Status" style="text-align:center">
+                    <h:outputText value="#{c.status}" styleClass="status-#{c.status.styleClass}" />
+                </p:column>
+            </p:dataTable>
+
+            <p:dialog header="Detalhes do Agendamento" widgetVar="dlgConsulta" modal="true" responsive="true" width="450">
+                <p:outputPanel id="dialog-cont" class="ui-fluid">
+                    <div class="field">
+                        <p:outputLabel for="pac" value="Paciente" />
+                        <p:selectOneMenu id="pac" value="#{consultaBean.consulta.paciente}" converter="entityConverter" required="true">
+                            <f:selectItem itemLabel="Selecione o Paciente" itemValue="" />
+                            <f:selectItems value="#{consultaBean.pacientes}" var="p" itemLabel="#{p.nome}" itemValue="#{p}" />
+                        </p:selectOneMenu>
+                    </div>
+
+                    <div class="field">
+                        <p:outputLabel for="med" value="Médico" />
+                        <p:selectOneMenu id="med" value="#{consultaBean.consulta.medico}" converter="entityConverter" required="true">
+                            <f:selectItem itemLabel="Selecione o Médico" itemValue="" />
+                            <f:selectItems value="#{consultaBean.medicos}" var="m" itemLabel="#{m.nome}" itemValue="#{m}" />
+                        </p:selectOneMenu>
+                    </div>
+
+                    <div class="field">
+                        <p:outputLabel for="data" value="Data e Horário" />
+                        <p:datePicker id="data" 
+                                      value="#{consultaBean.consulta.dataHora}" 
+                                      pattern="dd/MM/yyyy HH:mm"
+                                      showTime="true"
+                                      hourFormat="24"
+                                      mask="true"
+                                      required="true"
+                                      requiredMessage="A data e hora são obrigatórias!" />
+                    </div>
+                </p:outputPanel>
+
+                <f:facet name="footer">
+                    <p:commandButton value="Confirmar Agendamento" icon="pi pi-check" 
+                                     actionListener="#{consultaBean.salvar()}" 
+                                     update="formConsulta msas" oncomplete="if(!args.validationFailed) PF('dlgConsulta').hide()" />
+                </f:facet>
+            </p:dialog>
+        </h:form>
+    </h:body>
+</html>

@@ -1,0 +1,127 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="jakarta.faces.html"
+      xmlns:f="jakarta.faces.core"
+      xmlns:p="http://primefaces.org/ui">
+
+
+    <h:head>
+        <title>Inventário de Equipamentos | Centro Médico</title>
+        <h:outputStylesheet library="webjars" name="primeflex/3.3.1/primeflex.min.css" />
+        <h:outputStylesheet name="css/equipamento.css" />
+    </h:head>
+
+    <h:body style="background-color: var(--surface-ground); padding: 2rem;">
+        <h:form id="formEquip">
+            <p:growl id="msgs" showDetail="true" />
+
+            <div class="card card-equipamento surface-card p-4 shadow-2 border-round">
+                <div class="flex justify-content-between align-items-center mb-4">
+                    <div>
+                        <h2 class="m-0 text-800">Equipamentos Médicos</h2>
+                        <p class="text-secondary m-0">Controle de patrimônio e manutenção</p>
+                    </div>
+                    <p:commandButton value="Novo Equipamento" icon="pi pi-plus" 
+                                     actionListener="#{equipamentoBean.novo()}" 
+                                     oncomplete="PF('dlgEquip').show()" update=":formEquip:dlg-cont"
+                                     styleClass="ui-button-warning shadow-2" />
+                </div>
+
+                <p:dataTable id="dt-equip" value="#{equipamentoBean.lista}" var="e" 
+                             stripedRows="true" paginator="true" rows="10" paginatorPosition="bottom">
+
+
+                    <p:column headerText="Série/Patrimônio" width="180">
+                        <h:outputText value="#{e.nomeEquipamento}" styleClass="text-secondary" />
+                    </p:column>
+
+                    <p:column headerText="Sala Localizada" sortBy="#{e.sala.numero}" width="150">
+                        <h:outputText value="Sala #{e.sala.numero} - #{e.sala.numero}" 
+                                      rendered="#{e.sala != null}"
+                                      styleClass="font-bold text-primary" />
+                        <h:outputText value="Sem Sala" rendered="#{e.sala == null}" styleClass="text-secondary" />
+                    </p:column>
+
+                    <p:column headerText="Status" style="text-align: center" width="150">
+                        <span class="status-equip-#{e.patrimonio}">
+                            <i class="pi pi-circle-fill mr-1" style="font-size: 0.7rem"></i>
+                            #{e.patrimonio}
+                        </span>
+                    </p:column>
+
+                    <p:column headerText="Última Manut." width="150">
+                        <h:outputText value="#{e.ultimaManutencao}">
+                            <f:convertDateTime type="localDate" pattern="dd/MM/yyyy" />
+                        </h:outputText>
+                    </p:column>
+
+                    <p:column headerText="Ações" width="100" style="text-align: center">
+                        <p:commandButton icon="pi pi-pencil" styleClass="ui-button-flat ui-button-rounded ui-button-warning"
+                                         actionListener="#{equipamentoBean.prepararEdicao(e)}"
+                                         update=":formEquip:dlg-cont" oncomplete="PF('dlgEquip').show()" />
+                    </p:column>
+                </p:dataTable>
+            </div>
+
+            <p:dialog header="Dados do Equipamento" widgetVar="dlgEquip" modal="true" responsive="true" width="450">
+                <p:outputPanel id="dlg-cont" class="ui-fluid">
+                    <div class="field mb-3">
+                        <p:outputLabel for="nome" value="Nome do Equipamento" styleClass="font-bold" />
+                        <p:inputText id="nome" value="#{equipamentoBean.equipamento.nomeEquipamento}" required="true" />
+                    </div>
+
+                    <div class="field mb-3">
+                        <p:outputLabel for="serie" value="Número de Série" styleClass="font-bold" />
+                        <p:inputText id="serie" value="#{equipamentoBean.equipamento.patrimonio}" required="true" />
+                    </div>
+
+                    <div class="field mb-3">
+                        <p:outputLabel for="sala" value="Localização (Sala)" styleClass="font-bold" />
+                        <p:selectOneMenu id="sala" value="#{equipamentoBean.salaIdSelecionada}" 
+                                         filter="true" filterMatchMode="contains">
+
+                            <f:selectItem itemLabel="Selecione a Sala..." itemValue="#{null}" noSelectionOption="true" />
+
+                            <f:selectItems value="#{equipamentoBean.salasDisponiveis}" 
+                                           var="s" 
+                                           itemLabel="Sala #{s.numero}" 
+                                           itemValue="#{s.id}" />
+                        </p:selectOneMenu>
+                    </div>
+
+                    <div class="grid">
+
+                        <div class="field col-12 md:col-6">
+                            <label>Equipamento</label>
+                            <p:selectOneMenu value="#{equipamentoBean.equipamento.patrimonio}">
+                                <f:selectItem itemLabel="Selecione..." itemValue="#{null}" noSelectionOption="true"/>
+                                <f:selectItems value="#{equipamentoBean.statusList}" var="s"
+                                               itemLabel="#{s}"
+                                               itemValue="#{s}" />
+                            </p:selectOneMenu>
+                        </div>
+
+
+                        <div class="col-12 md:col-6 field">
+                            <p:outputLabel for="dataM" value="Última Manutenção" styleClass="font-bold" />
+                            <p:datePicker id="dataM" value="#{equipamentoBean.equipamento.ultimaManutencao}" 
+                                          pattern="dd/MM/yyyy" mask="true">
+                                <f:convertDateTime type="localDate" pattern="dd/MM/yyyy" />
+                            </p:datePicker>
+                        </div>
+
+                    </div>
+                </p:outputPanel>
+
+                <f:facet name="footer">
+                    <p:commandButton value="Salvar" icon="pi pi-save" 
+                                     actionListener="#{equipamentoBean.salvar()}" 
+                                     update="dt-equip msgs dlg-cont" 
+                                     oncomplete="if(!args.validationFailed) PF('dlgEquip').hide()" 
+                                     styleClass="ui-button-warning" />
+                </f:facet>
+            </p:dialog>
+        </h:form>
+    </h:body>
+</html>

@@ -1,0 +1,26 @@
+.card-triagem {
+    border-top: 5px solid #0288d1; /* Azul para Triagem */
+}
+
+.vital-label {
+    font-size: 0.9rem;
+    color: #546e7a;
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+    display: block;
+}
+
+.input-vital {
+    font-family: 'Courier New', monospace;
+    font-weight: bold;
+    font-size: 1.1rem !important;
+    text-align: center;
+}
+
+.vital-box {
+    background: #f1f8e9;
+    border: 1px solid #c5e1a5;
+    padding: 1rem;
+    border-radius: 8px;
+    text-align: center;
+}

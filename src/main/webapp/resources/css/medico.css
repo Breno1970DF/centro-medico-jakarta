@@ -1,0 +1,28 @@
+/* Estilo para destacar o cabeçalho do formulário médico */
+.medico-header {
+    border-left: 5px solid var(--blue-600);
+    background-color: var(--surface-card);
+    padding: 1rem;
+    margin-bottom: 1.5rem;
+    border-radius: 4px;
+}
+
+/* Customização para campos de CRM e Especialidade */
+.field-medico {
+    margin-bottom: 1.2rem;
+}
+
+/* Badge personalizado para status */
+.status-badge {
+    padding: 0.25rem 0.5rem;
+    border-radius: 4px;
+    font-weight: bold;
+    font-size: 0.85rem;
+}
+
+.bg-crm {
+    background-color: #e3f2fd;
+    color: #1565c0;
+}.text-sm {
+
+}

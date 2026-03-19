@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="jakarta.faces.html"
+      xmlns:f="jakarta.faces.core"
+      xmlns:p="http://primefaces.org/ui">
+<h:head>
+    <title>Gestão de Planos de Saúde</title>
+</h:head>
+<h:body>
+    <h:form id="formPlano">
+        <p:growl id="msgs" showDetail="true" />
+        
+        <div class="card">
+            <p:toolbar>
+                <p:toolbarGroup>
+                    <p:commandButton value="Novo Plano" icon="pi pi-plus" 
+                                     actionListener="#{planoSaudeBean.novo}"
+                                     update="dialog-content" 
+                                     oncomplete="PF('dlgPlano').show()"
+                                     styleClass="ui-button-success" />
+                </p:toolbarGroup>
+            </p:toolbar>
+
+            <p:dataTable id="dt-planos" value="#{planoSaudeBean.planos}" var="p" 
+                         reflow="true" class="mt-2" paginator="true" rows="10">
+                <p:column headerText="Nome do Plano" sortBy="#{p.nomePlano}">
+                    <h:outputText value="#{p.nomePlano}" />
+                </p:column>
+                <p:column headerText="Convênio">
+                    <h:outputText value="#{p.convenio.razaoSocial}" />
+                </p:column>
+                <p:column headerText="Cobertura">
+                    <h:outputText value="#{p.tipoCobertura}" />
+                </p:column>
+                <p:column headerText="Tabela Preço">
+                    <h:outputText value="#{p.tabelaPreco}">
+                        <f:convertNumber type="percent" />
+                    </h:outputText>
+                </p:column>
+            </p:dataTable>
+        </div>
+
+        <p:dialog header="Detalhes do Plano de Saúde" widgetVar="dlgPlano" modal="true" responsive="true">
+            <p:outputPanel id="dialog-content" class="ui-fluid">
+                <div class="field mb-3">
+                    <p:outputLabel for="nome">Nome do Plano</p:outputLabel>
+                    <p:inputText id="nome" value="#{planoSaudeBean.plano.nomePlano}" required="true" />
+                </div>
+                <div class="field mb-3">
+                    <p:outputLabel for="conv">Convênio Responsável</p:outputLabel>
+                    <p:selectOneMenu id="conv" value="#{planoSaudeBean.plano.convenio}" converter="entityConverter">
+                        <f:selectItem itemLabel="Selecione..." itemValue="#{null}" noSelectionOption="true"/>
+                        <f:selectItems value="#{planoSaudeBean.convenios}" var="c" 
+                                       itemLabel="#{c.razaoSocial}" itemValue="#{c}" />
+                    </p:selectOneMenu>
+                </div>
+                <div class="field mb-3">
+                    <p:outputLabel for="cobertura">Tipo de Cobertura</p:outputLabel>
+                    <p:inputText id="cobertura" value="#{planoSaudeBean.plano.tipoCobertura}" />
+                </div>
+                <div class="field">
+                    <p:outputLabel for="preco">Fator Tabela Preço</p:outputLabel>
+                    <p:inputNumber id="preco" value="#{planoSaudeBean.plano.tabelaPreco}" decimalPlaces="2" />
+                </div>
+            </p:outputPanel>
+
+            <f:facet name="footer">
+                <p:commandButton value="Salvar" icon="pi pi-check" 
+                                 actionListener="#{planoSaudeBean.salvar}" 
+                                 update="dt-planos msgs" 
+                                 oncomplete="if (!args.validationFailed) PF('dlgPlano').hide()" />
+                <p:commandButton value="Cancelar" icon="pi pi-times" 
+                                 onclick="PF('dlgPlano').hide()" class="ui-button-secondary" />
+            </f:facet>
+        </p:dialog>
+    </h:form>
+</h:body>
+</html>

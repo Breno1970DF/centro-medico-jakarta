@@ -1,0 +1,44 @@
+:root {
+    --financeiro-primary: #2e7d32;
+    --financeiro-bg: #e8f5e9;
+}
+
+.card-financeiro {
+    border-top: 6px solid var(--financeiro-primary);
+}
+
+.stats-card {
+    background: #ffffff;
+    padding: 1.5rem;
+    border-radius: 12px;
+    border: 1px solid #dee2e6;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.stats-icon {
+    font-size: 2.5rem;
+    color: var(--financeiro-primary);
+    background: var(--financeiro-bg);
+    padding: 1rem;
+    border-radius: 50%;
+}
+
+.status-badge {
+    padding: 0.4rem 0.8rem;
+    border-radius: 20px;
+    font-weight: bold;
+    font-size: 0.85rem;
+    text-transform: uppercase;
+}
+
+.status-pendente { background: #fff9c4; color: #f57f17; }
+.status-pago { background: #c8e6c9; color: #2e7d32; }
+.status-atrasado { background: #ffcdd2; color: #c62828; }
+
+.valor-total {
+    font-family: 'Monaco', monospace;
+    font-weight: 700;
+    color: var(--financeiro-primary);
+}

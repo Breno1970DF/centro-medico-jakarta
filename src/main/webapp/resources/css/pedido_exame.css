@@ -1,0 +1,29 @@
+.card-exame {
+    border-top: 5px solid #673ab7; /* Roxo para exames */
+}
+
+.status-pendente {
+    background: #fff9c4;
+    color: #fbc02d;
+    padding: 0.2rem 0.5rem;
+    border-radius: 4px;
+    font-weight: bold;
+}
+
+.status-realizado {
+    background: #c8e6c9;
+    color: #2e7d32;
+    padding: 0.2rem 0.5rem;
+    border-radius: 4px;
+    font-weight: bold;
+}
+
+.exame-item-box {
+    border: 1px solid #e0e0e0;
+    transition: transform 0.2s;
+}
+
+.exame-item-box:hover {
+    transform: scale(1.01);
+    border-color: #673ab7;
+}

@@ -1,0 +1,37 @@
+/* Cards de Sinais Vitais */
+.vital-card {
+    border-radius: 12px;
+    padding: 1.25rem;
+    background: #ffffff;
+    border: 1px solid #e3e8ef;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.vital-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 15px rgba(0,0,0,0.05);
+}
+
+.vital-icon {
+    font-size: 1.5rem;
+    margin-bottom: 0.5rem;
+}
+
+/* Status de Cores para Triagem */
+.status-badge {
+    padding: 0.35rem 0.7rem;
+    border-radius: 50px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+.alerta-normal { border-left: 6px solid #22c55e; background-color: #f0fdf4; }
+.alerta-moderado { border-left: 6px solid #f59e0b; background-color: #fffbeb; }
+.alerta-urgente { border-left: 6px solid #ef4444; background-color: #fef2f2; }
+
+.header-paciente {
+    background: linear-gradient(135deg, #093637 0%, #44a08d 100%);
+    color: white;
+    border-radius: 10px;
+}

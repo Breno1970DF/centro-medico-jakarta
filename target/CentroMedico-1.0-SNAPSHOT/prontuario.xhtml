@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="jakarta.faces.html"
+      xmlns:f="jakarta.faces.core"
+      xmlns:p="http://primefaces.org/ui">
+
+    <h:head>
+        <title>Prontuário Eletrônico | Centro Médico</title>
+        <h:outputStylesheet library="webjars" name="primeflex/3.3.1/primeflex.min.css" />
+        <h:outputStylesheet name="css/prontuario.css" />
+    </h:head>
+
+    <h:body style="background-color: var(--surface-ground); padding: 1.5rem;">
+        <h:form id="formProntuario">
+            <p:growl id="msgs" showDetail="true" />
+
+            <div class="surface-card p-4 shadow-2 border-round prontuario-container">
+                <div class="card-paciente-header flex align-items-center justify-content-between">
+                    <div>
+                        <span class="text-secondary block">Paciente em Atendimento</span>
+                        <h2 class="m-0 text-primary">#{prontuarioBean.pacienteSelecionado.nome}</h2>
+                    </div>
+                    <div class="text-right">
+                        <span class="block font-bold">CPF: #{prontuarioBean.pacienteSelecionado.cpf}</span>
+                        <span class="text-secondary">Idade: 34 anos</span>
+                    </div>
+                </div>
+
+                <p:tabView>
+                    <p:tab title="Nova Evolução / Consulta">
+                        <div class="ui-fluid grid">
+                            <div class="col-12 md:col-6 field">
+                                <p:outputLabel for="queixa" value="Queixa Principal" styleClass="font-bold" />
+                                <p:inputText id="queixa" value="#{prontuarioBean.pacienteSelecionado}" required="true" />
+                            </div>
+                            <div class="col-12 md:col-6 field">
+                                <p:outputLabel for="cid" value="CID Sugerido" styleClass="font-bold" />
+                                <p:inputText id="cid" value="#{prontuarioBean.prontuario.historicoCompleto}" />
+                            </div>
+                            <div class="col-12 field">
+                                <p:outputLabel for="evol" value="Detalhamento da Evolução Médica" styleClass="font-bold" />
+                                <p:inputTextarea id="evol" value="#{prontuarioBean.prontuario}" 
+                                                 rows="8" autoResize="false" required="true" />
+                            </div>
+                            <div class="col-12 md:col-3">
+                                <p:commandButton value="Salvar no Prontuário" icon="pi pi-save" 
+                                                 actionListener="#{prontuarioBean.salvar()}" 
+                                                 update="formProntuario" styleClass="ui-button-success" />
+                            </div>
+                        </div>
+                    </p:tab>
+
+                    
+                </p:tabView>
+            </div>
+        </h:form>
+    </h:body>
+</html>

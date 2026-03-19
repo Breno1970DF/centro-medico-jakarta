@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<persistence version="3.1" xmlns="https://jakarta.ee/xml/ns/persistence">
+  <persistence-unit name="CentroMedicoPU" transaction-type="JTA">
+    <jta-data-source>jdbc/CentroClinicoDB</jta-data-source>
+    <properties>
+      <property name="eclipselink.target-database" value="PostgreSQL"/>
+      <property name="jakarta.persistence.schema-generation.database.action" value="create"/>
+      <property name="eclipselink.weaving" value="static"/>
+      <property name="jakarta.persistence.jdbc.time_zone" value="America/Sao_Paulo"/>
+    </properties>
+  </persistence-unit>
+</persistence>

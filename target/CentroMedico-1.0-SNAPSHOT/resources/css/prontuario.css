@@ -1,0 +1,34 @@
+.prontuario-container {
+    border-left: 5px solid #00796b; /* Verde escuro clínico */
+}
+
+.timeline-item {
+    padding: 1rem;
+    border-bottom: 1px dashed #ccc;
+    background: #fdfdfd;
+}
+
+.timeline-date {
+    font-size: 0.85rem;
+    color: #666;
+    font-weight: bold;
+}
+
+.evolucao-texto {
+    white-space: pre-wrap; /* Mantém quebras de linha do médico */
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    line-height: 1.6;
+    color: #333;
+}
+
+.card-paciente-header {
+    background: #e0f2f1;
+    border-radius: 8px;
+    padding: 1rem;
+    margin-bottom: 1.5rem;
+}
+.evolucao-texto {
+    white-space: pre-wrap; /* Essencial para manter a formatação do texto longo */
+    word-wrap: break-word;
+    line-height: 1.5;
+}

@@ -1,0 +1,126 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="jakarta.faces.html"
+      xmlns:f="jakarta.faces.core"
+      xmlns:p="http://primefaces.org/ui">
+
+    <h:head>
+        <title>Gestão de Clínica Médica | Centro Médico</title>
+        <h:outputStylesheet library="webjars" name="primeflex/3.3.1/primeflex.min.css" />
+        <h:outputStylesheet name="css/clinica_medica.css" />
+    </h:head>
+
+    <h:body style="background-color: #f8fafc; padding: 2rem;">
+        <h:form id="formClinica">
+            <p:growl id="msgs" showDetail="true" />
+
+            <div class="card-atendimento shadow-1 mb-6 surface-card">
+                <div class="header-atendimento">
+                    <h2 class="m-0"><i class="pi pi-briefcase mr-2"></i> Central de Atendimento Médico</h2>
+                </div>
+
+                <div class="p-4 grid ui-fluid">
+                    <div class="col-12 md:col-3 field">
+                        <p:outputLabel for="pac" value="Paciente" styleClass="info-label" />
+                        <p:selectOneMenu id="pac" value="#{clinicaMedicaBean.clinicaMedica.paciente}" 
+                                         converter="entityConverter" filter="true">
+                            <f:selectItem itemLabel="Selecione o Paciente..." itemValue="" />
+                            <f:selectItems value="#{pacienteBean.pacientes}" var="p" itemLabel="#{p.nome}" itemValue="#{p}" />
+                        </p:selectOneMenu>
+                    </div>
+
+                    <div class="col-12 md:col-3 field">
+                        <p:outputLabel for="med" value="Médico Responsável" styleClass="info-label" />
+                        <p:selectOneMenu id="med" value="#{clinicaMedicaBean.clinicaMedica.medico}" 
+                                         converter="entityConverter">
+                            <f:selectItem itemLabel="Selecione o Médico..." itemValue="" />
+                            <f:selectItems value="#{medicoBean.medicos}" var="m" itemLabel="#{m.nome}" itemValue="#{m}" />
+                        </p:selectOneMenu>
+                    </div>
+
+                    <div class="col-12 md:col-3 field">
+                        <p:outputLabel for="exame" value="Vincular Exame (Opcional)" styleClass="info-label" />
+                        <p:selectOneMenu id="exame" value="#{clinicaMedicaBean.clinicaMedica.tipoExame}" 
+                                         converter="entityConverter">
+                            <f:selectItem itemLabel="Nenhum" itemValue="" />
+                            <f:selectItems value="#{tipoExameBean.lista}" var="te" itemLabel="#{te.nome}" itemValue="#{te}" />
+                        </p:selectOneMenu>
+                    </div>
+
+                    <div class="col-12 md:col-3 flex align-items-end field">
+                        <p:commandButton value="Gerar Atendimento" icon="pi pi-check" 
+                                         actionListener="#{clinicaMedicaBean.finalizarAtendimento}"
+                                         update="formClinica" styleClass="ui-button-primary w-full shadow-2" />
+                    </div>
+                </div>
+            </div>
+
+            <h3 class="text-700 mb-3 ml-1"><i class="pi pi-list mr-2"></i> Atendimentos Recentes</h3>
+
+            <div class="grid">
+                <p:dataView value="#{clinicaMedicaBean.listaAtendimentos}" var="c" 
+                            layout="grid" gridIcon="pi pi-th-large" listIcon="pi pi-bars"
+                            paginator="true" rows="6" paginatorPosition="bottom"
+                            emptyMessage="Nenhum atendimento registrado para hoje.">
+
+                    <p:dataViewGridItem>
+                        <div class="col-12 md:col-6">
+                            <div class="card-atendimento p-4 shadow-1 mb-3 border-left-3 border-primary surface-card">
+
+                                <div class="flex justify-content-between align-items-start mb-3">
+                                    <div class="flex align-items-center">
+                                        <p:avatar icon="pi pi-user" styleClass="mr-2" shape="circle" />
+                                        <div>
+                                            <h4 class="m-0 text-900">#{c.paciente.nome}</h4>
+                                            <span class="text-500 text-xs font-bold">REG. ##{c.paciente.id}</span>
+                                        </div>
+                                    </div>
+                                    <span class="valor-badge">
+                                        <h:outputText value="#{c.tipoExame.valorBase}" rendered="#{not empty c.tipoExame}">
+                                            <f:convertNumber type="currency" currencySymbol="R$" />
+                                        </h:outputText>
+                                        <h:outputText value="CONSULTA" rendered="#{empty c.tipoExame}" />
+                                    </span>
+                                </div>
+
+                                <div class="grid mt-4">
+                                    <div class="col-12">
+                                        <span class="info-label block">Médico</span>
+                                        <div class="flex align-items-center text-700">
+                                            <i class="pi pi-user-md mr-1 text-xs"></i>
+                                            <span class="font-semibold text-sm">Dr. #{c.medico.nome}</span>
+                                        </div>
+                                    </div>
+                                    <div class="col-12">
+                                        <span class="info-label block">Procedimento</span>
+                                        <span class="text-primary font-bold text-sm">
+                                            #{not empty c.tipoExame ? c.tipoExame.nome : 'Avaliação Clínica'}
+                                        </span>
+                                    </div>
+                                </div>
+
+                                <p:divider styleClass="my-3" />
+
+                                <div class="flex justify-content-between align-items-center">
+                                    <span class="text-500 text-xs">
+                                        <i class="pi pi-clock mr-1"></i>
+                                        <h:outputText value="#{c.triagem.dataRegistro}" rendered="#{not empty c.triagem}">
+                                            <f:convertDateTime pattern="HH:mm" />
+                                        </h:outputText>
+                                    </span>
+                                    <div class="flex gap-2">
+                                        <p:commandButton icon="pi pi-search" title="Ver Detalhes"
+                                                         styleClass="rounded-button ui-button-info ui-button-flat" />
+                                        <p:commandButton icon="pi pi-print" title="Imprimir"
+                                                         styleClass="rounded-button ui-button-secondary ui-button-flat" />
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </p:dataViewGridItem>
+                </p:dataView>
+            </div>
+        </h:form>
+    </h:body>
+</html>

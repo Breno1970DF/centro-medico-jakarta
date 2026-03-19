@@ -1,0 +1,21 @@
+.card-sala {
+    border-top: 5px solid #673ab7; /* Roxo para identificação de infraestrutura */
+}
+
+.sala-badge {
+    background-color: #ede7f6;
+    color: #512da8;
+    padding: 0.5rem 1rem;
+    border-radius: 8px;
+    font-weight: bold;
+    border: 1px solid #d1c4e9;
+}
+
+.sala-tipo-icon {
+    font-size: 1.2rem;
+    margin-right: 8px;
+    vertical-align: middle;
+}
+
+.status-disponivel { color: #2e7d32; }
+.status-ocupada { color: #c62828; }

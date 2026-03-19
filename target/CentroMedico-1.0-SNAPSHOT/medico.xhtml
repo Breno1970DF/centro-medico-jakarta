@@ -1,0 +1,118 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="jakarta.faces.html"
+      xmlns:f="jakarta.faces.core"
+      xmlns:p="http://primefaces.org/ui">
+
+    <h:head>
+        <title>Gestão de Médicos | Centro Médico</title>
+        <h:outputStylesheet library="webjars" name="primeflex/3.3.1/primeflex.min.css" />
+        <h:outputStylesheet name="css/medico.css" />
+    </h:head>
+
+    <h:body style="background-color: var(--surface-ground); padding: 1.5rem;">
+        <h:form id="formMedico">
+            <p:growl id="msgs" showDetail="true" />
+
+            <div class="medico-header shadow-1 flex justify-content-between align-items-center">
+                <div>
+                    <h1 class="m-0 text-2xl font-bold">Corpo Clínico: Médicos</h1>
+                    <p class="m-0 text-secondary">Gerenciamento de profissionais e registros profissionais</p>
+                </div>
+                <p:commandButton value="Cadastrar Novo Médico" icon="pi pi-user-plus" 
+                                 actionListener="#{medicoBean.novo()}" 
+                                 update="dialog-medico" oncomplete="PF('dlgMedico').show()"
+                                 styleClass="ui-button-primary shadow-2" />
+            </div>
+
+            <p:dataTable id="dt-medicos" value="#{medicoBean.medicos}" var="m" 
+                         paginator="true" rows="10" stripedRows="true" class="shadow-1">
+
+                <p:column headerText="Nome" sortBy="#{m.nome}" filterBy="#{m.nome}">
+                    <h:outputText value="#{m.nome}" styleClass="font-semibold" />
+                </p:column>
+
+                <p:column headerText="CRM / Registro" style="width: 15rem; text-align: center">
+                    <span class="status-badge bg-crm">#{m.crm}</span>
+                </p:column>
+
+                <p:column headerText="Salário" style="width: 10rem">
+                    <h:outputText value="#{m.salario}">
+                        <f:convertNumber type="currency" currencySymbol="R$" />
+                    </h:outputText>
+                </p:column>
+
+                <p:column headerText="Ações" style="width: 5rem; text-align: center">
+                    <p:commandButton icon="pi pi-pencil" update=":formMedico:dialog-medico"
+                                     oncomplete="PF('dlgMedico').show()"
+                                     styleClass="rounded-button ui-button-info ui-button-flat">
+                        <f:setPropertyActionListener value="#{m}" target="#{medicoBean.medico}" />
+                    </p:commandButton>
+                </p:column>
+            </p:dataTable>
+
+            <p:dialog header="Prontuário de Cadastro Médico" widgetVar="dlgMedico" 
+                      modal="true" width="600" responsive="true" showEffect="fade">
+
+                <p:outputPanel id="dialog-medico" class="ui-fluid">
+                    <div class="field field-medico">
+                        <p:outputLabel for="nome" value="Nome Completo" styleClass="font-bold" />
+                        <p:inputText id="nome" value="#{medicoBean.medico.nome}" required="true" />
+                    </div>
+
+                    <div class="grid">
+                        <div class="col-12 md:col-6 field field-medico">
+                            <p:outputLabel for="cpf" value="CPF" styleClass="font-bold" />
+                            <p:inputMask id="cpf" value="#{medicoBean.medico.cpf}" mask="999.999.999-99" required="true" />
+                        </div>
+
+                        <div class="col-12 md:col-6 field field-medico">
+                            <p:outputLabel for="crm" value="CRM (Registro Profissional)" styleClass="font-bold" />
+
+                            <p:inputText id="crm" 
+                                         value="#{medicoBean.medico.crm}" 
+                                         required="true" 
+                                         requiredMessage="O CRM é obrigatório!" />
+
+                            <p:message for="crm" />
+                        </div>
+
+                        <div class="col-12 md:col-6 field field-medico">
+                            <p:outputLabel for="dataAdm" value="Data de Admissão" styleClass="font-bold" />
+                            <p:datePicker id="dataAdm" value="#{medicoBean.medico.dataAdmissao}" 
+                                          pattern="dd/MM/yyyy" showIcon="true" required="true" 
+                                          requiredMessage="A data de admissão é obrigatória!" />
+                        </div>
+
+                    </div>
+
+                    <div class="grid">
+                        <div class="col-12 md:col-6 field field-medico">
+                            <p:outputLabel for="mat" value="Matrícula" styleClass="font-bold" />
+                            <p:inputText id="mat" value="#{medicoBean.medico.matricula}" required="true" />
+                        </div>
+                        <div class="col-12 md:col-6 field field-medico">
+                            <p:outputLabel for="sal" value="Salário" styleClass="font-bold" />
+                            <p:inputNumber id="sal" value="#{medicoBean.medico.salario}" symbol="R$ " decimalSeparator="," thousandSeparator="." />
+                        </div>
+                    </div>
+
+                    <div class="field field-medico">
+                        <p:outputLabel value="Especialidades" styleClass="font-bold" />
+                        <p:chips value="#{medicoBean.medico.especialidades}" 
+                                 placeholder="Digite e dê Enter (ex: Cardiologia)" />
+                    </div>
+                </p:outputPanel>
+
+                <f:facet name="footer">
+                    <p:commandButton value="Cancelar" icon="pi pi-times" onclick="PF('dlgMedico').hide()" class="ui-button-flat mr-2" />
+                    <p:commandButton value="Salvar Médico" icon="pi pi-check" 
+                                     actionListener="#{medicoBean.salvar()}" 
+                                     process="@form" update="dt-medicos msgs dialog-medico" 
+                                     oncomplete="if (!args.validationFailed) PF('dlgMedico').hide()" />
+                </f:facet>
+            </p:dialog>
+        </h:form>
+    </h:body>
+</html>

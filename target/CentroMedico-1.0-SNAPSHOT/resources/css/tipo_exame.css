@@ -1,0 +1,18 @@
+.card-catalogo {
+    border-top: 5px solid #9c27b0; /* Roxo vibrante para catálogo */
+}
+
+.categoria-badge {
+    padding: 0.25rem 0.5rem;
+    background: #f3e5f5;
+    color: #7b1fa2;
+    border-radius: 4px;
+    font-size: 0.8rem;
+    font-weight: bold;
+}
+
+.ui-datatable .ui-datatable-header {
+    background: #f8f9fa !important;
+    border: none;
+    padding: 1rem;
+}

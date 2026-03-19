@@ -1,0 +1,19 @@
+.card-equipamento {
+    border-top: 5px solid #ff9800; /* Laranja para representar ativos/manutenção */
+}
+
+.equip-stats {
+    background: #fff3e0;
+    color: #e65100;
+    padding: 0.5rem 1rem;
+    border-radius: 8px;
+    font-weight: bold;
+    display: inline-block;
+}
+
+.status-equip-operacional { color: #2e7d32; font-weight: bold; }
+.status-equip-manutencao { color: #c62828; font-weight: bold; }
+
+.ui-datatable-header {
+    background: #fdfdfd !important;
+}

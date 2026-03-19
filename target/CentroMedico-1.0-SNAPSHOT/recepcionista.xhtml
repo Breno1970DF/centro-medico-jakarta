@@ -1,0 +1,114 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="jakarta.faces.html"
+      xmlns:f="jakarta.faces.core"
+      xmlns:p="http://primefaces.org/ui">
+
+<h:head>
+    <title>Gestão de Recepcionistas | Centro Médico</title>
+    <h:outputStylesheet library="webjars" name="primeflex/3.3.1/primeflex.min.css" />
+    <h:outputStylesheet name="css/recepcionista.css" />
+</h:head>
+
+<h:body style="background-color: #f4f7f6; padding: 2rem;">
+    <h:form id="formRecep">
+        <p:growl id="msgs" showDetail="true" />
+
+        <div class="surface-card shadow-2 border-round overflow-hidden">
+            <div class="card-header-recepcao flex justify-content-between align-items-center">
+                <h2 class="m-0"><i class="pi pi-id-card mr-2"></i>Equipe de Recepção</h2>
+                <p:commandButton value="Nova Recepcionista" icon="pi pi-user-plus" 
+                                 actionListener="#{recepcionistaBean.novo()}" 
+                                 oncomplete="PF('dlgRecep').show()" update=":formRecep:dlg-content"
+                                 styleClass="ui-button-raised ui-button-secondary" />
+            </div>
+
+            <div class="p-4">
+                <p:dataTable id="dt-recep" value="#{recepcionistaBean.lista}" var="r" 
+                             stripedRows="true" paginator="true" rows="10" paginatorPosition="bottom">
+                    
+                    <p:column headerText="Nome">
+                        <h:outputText value="#{r.nome}" styleClass="font-bold" />
+                    </p:column>
+
+                    <p:column headerText="CPF">
+                        <h:outputText value="#{r.cpf}" />
+                    </p:column>
+
+                    <p:column headerText="Turno" style="text-align: center">
+                        <span class="badge-turno">#{r.departamento}</span>
+                    </p:column>
+
+                    <p:column headerText="Ações" width="100" style="text-align: center">
+                        <p:commandButton icon="pi pi-pencil" 
+                                         actionListener="#{recepcionistaBean.prepararEdicao(r)}"
+                                         update=":formRecep:dlg-content" 
+                                         oncomplete="PF('dlgRecep').show()"
+                                         styleClass="ui-button-rounded ui-button-info ui-button-flat" />
+                    </p:column>
+                </p:dataTable>
+            </div>
+        </div>
+
+        <p:dialog header="Cadastro de Recepcionista" widgetVar="dlgRecep" modal="true" 
+                  responsive="true" width="550" showEffect="fade" hideEffect="fade">
+            
+            <p:outputPanel id="dlg-content" class="ui-fluid">
+                <div class="grid">
+                    <div class="col-12 field">
+                        <p:outputLabel for="nome" value="Nome Completo" styleClass="field-label" />
+                        <p:inputText id="nome" value="#{recepcionistaBean.recepcionista.nome}" required="true" />
+                    </div>
+
+                    <div class="col-12 md:col-6 field">
+                        <p:outputLabel for="cpf" value="CPF" styleClass="field-label" />
+                        <p:inputMask id="cpf" value="#{recepcionistaBean.recepcionista.cpf}" 
+                                     mask="999.999.999-99" validateMask="true" required="true" />
+                    </div>
+
+                    <div class="col-12 md:col-6 field">
+                        <p:outputLabel for="turno" value="Turno de Trabalho" styleClass="field-label" />
+                        <p:selectOneMenu id="turno" value="#{recepcionistaBean.recepcionista.departamento}">
+                            <f:selectItem itemLabel="Manhã" itemValue="MANHA" />
+                            <f:selectItem itemLabel="Tarde" itemValue="TARDE" />
+                            <f:selectItem itemLabel="Noite" itemValue="NOITE" />
+                        </p:selectOneMenu>
+                    </div>
+
+                    <div class="col-12 md:col-6 field">
+                        <p:outputLabel for="dataAdm" value="Data de Admissão" styleClass="field-label" />
+                        <p:datePicker id="dataAdm" value="#{recepcionistaBean.recepcionista.dataAdmissao}" 
+                                      pattern="dd/MM/yyyy" mask="true">
+                            <f:convertDateTime type="localDate" pattern="dd/MM/yyyy" />
+                        </p:datePicker>
+                    </div>
+                    
+                    <div class="col-12 field">
+                        <p:outputLabel for="matricula" value="Matricula" styleClass="field-label" />
+                        <p:inputText id="matricula" value="#{recepcionistaBean.recepcionista.matricula}" required="true" />
+                    </div>
+
+                    <div class="col-12 md:col-6 field">
+                        <p:outputLabel for="sal" value="Salário" styleClass="field-label" />
+                        <p:inputNumber id="sal" value="#{recepcionistaBean.recepcionista.salario}" 
+                                       symbol="R$ " decimalSeparator="," thousandSeparator="." />
+                    </div>
+                </div>
+            </p:outputPanel>
+
+            <f:facet name="footer">
+                <div class="flex justify-content-end gap-2">
+                    <p:commandButton value="Cancelar" icon="pi pi-times" onclick="PF('dlgRecep').hide()" 
+                                     styleClass="ui-button-flat ui-button-plain" />
+                    <p:commandButton value="Salvar Dados" icon="pi pi-save" 
+                                     actionListener="#{recepcionistaBean.salvar()}" 
+                                     update="dt-recep msgs dlg-content" 
+                                     oncomplete="if(!args.validationFailed) PF('dlgRecep').hide()"
+                                     styleClass="ui-button-primary" />
+                </div>
+            </f:facet>
+        </p:dialog>
+    </h:form>
+</h:body>
+</html>

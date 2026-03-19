@@ -1,0 +1,32 @@
+.card-admin {
+    border-left: 5px solid #607d8b; /* Azul acinzentado administrativo */
+}
+
+.label-bold {
+    font-weight: 600;
+    color: #455a64;
+    margin-bottom: 5px;
+    display: block;
+}
+
+.ui-datatable-header {
+    background: #f8f9fa !important;
+    padding: 1rem !important;
+}
+
+.btn-new {
+    background-color: #607d8b !important;
+    border-color: #607d8b !important;
+}.card {
+
+}
+/* Garante que campos com máscara ocupem a largura total do container PrimeFlex */
+.ui-inputmask {
+    width: 100% !important;
+}
+
+/* Estilo para quando a máscara não for preenchida corretamente */
+.ui-state-error.ui-inputmask {
+    border-color: #e24c4c !important;
+    background-color: #fef2f2 !important;
+}

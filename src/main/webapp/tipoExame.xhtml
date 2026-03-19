@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="jakarta.faces.html"
+      xmlns:f="jakarta.faces.core"
+      xmlns:p="http://primefaces.org/ui">
+
+    <h:head>
+        <title>Catálogo de Exames | Centro Médico</title>
+        <h:outputStylesheet library="webjars" name="primeflex/3.3.1/primeflex.min.css" />
+        <h:outputStylesheet name="css/tipo_exame.css" />
+    </h:head>
+
+    <h:body style="background-color: var(--surface-ground); padding: 2rem;">
+        <h:form id="formTipo">
+            <p:growl id="msgs" showDetail="true" />
+
+            <div class="surface-card p-4 shadow-2 border-round card-catalogo">
+                <div class="flex justify-content-between align-items-center mb-4">
+                    <div>
+                        <h2 class="m-0 text-800">Tipos de Exame</h2>
+                        <p class="text-secondary m-0">Gerenciamento do catálogo de procedimentos</p>
+                    </div>
+                    <p:commandButton value="Novo Tipo" icon="pi pi-plus" 
+                                     actionListener="#{tipoExameBean.novo()}" 
+                                     oncomplete="PF('dlgTipo').show()" update=":formTipo:dlg-cont"
+                                     styleClass="ui-button-help shadow-2" />
+                </div>
+
+                <p:dataTable id="dt-tipos" value="#{tipoExameBean.lista}" var="t" 
+                             stripedRows="true" paginator="true" rows="10">
+
+                    <p:column headerText="Código" width="100">
+                        <h:outputText value="#{t.id}" />
+                    </p:column>
+
+                    <p:column headerText="Nome do Exame" sortBy="#{t.nome}">
+                        <h:outputText value="#{t.nome}" styleClass="font-bold" />
+                    </p:column>
+
+                    <p:column headerText="Valor" width="150">
+                        <h:outputText value="#{t.valorBase}" rendered="#{t.valorBase != null}" />
+                    </p:column>
+
+                    <p:column headerText="Ações" width="100" style="text-align: center">
+                        <p:commandButton icon="pi pi-pencil" styleClass="ui-button-flat ui-button-rounded ui-button-help"
+                                         actionListener="#{tipoExameBean.prepararEdicao(t)}"
+                                         update=":formTipo:dlg-cont" oncomplete="PF('dlgTipo').show()" />
+                    </p:column>
+                </p:dataTable>
+            </div>
+
+            <p:dialog header="Cadastro de Procedimento" widgetVar="dlgTipo" modal="true" responsive="true" width="400">
+                <p:outputPanel id="dlg-cont" class="ui-fluid">
+                    <div class="field mb-3">
+                        <p:outputLabel for="nome" value="Nome do Exame" />
+                        <p:inputText id="nome" value="#{tipoExameBean.tipoExame.nome}" 
+                                     required="true" requiredMessage="Nome é obrigatório!" />
+                    </div>
+
+                    <p:outputLabel for="valor" value="Valor Base" />
+                    <p:inputNumber id="valor" value="#{tipoExameBean.tipoExame.valorBase}" 
+                                   minValue="0.01" decimalSeparator="," thousandSeparator="." 
+                                   symbol="R$ " required="true" />
+
+                    <div class="field mb-3">
+                        <p:outputLabel for="preparo" value="Instruções de Preparo" styleClass="font-bold" />
+                        <p:inputTextarea id="preparo" value="#{tipoExameBean.tipoExame.instrucoesPreparacao}" rows="3" />
+                    </div>
+                </p:outputPanel>
+
+                <f:facet name="footer">
+                    <p:commandButton value="Salvar" icon="pi pi-save" 
+                                     actionListener="#{tipoExameBean.salvar()}" 
+                                     update="dt-tipos msgs" 
+                                     oncomplete="if(!args.validationFailed) PF('dlgTipo').hide()" 
+                                     styleClass="ui-button-help" />
+                </f:facet>
+            </p:dialog>
+        </h:form>
+    </h:body>
+</html>

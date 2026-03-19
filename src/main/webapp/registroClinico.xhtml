@@ -1,0 +1,117 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="jakarta.faces.html"
+      xmlns:f="jakarta.faces.core"
+      xmlns:p="http://primefaces.org/ui">
+
+    <f:view contentType="text/html">
+        <f:metadata>
+            <f:viewParam name="consultaId" value="#{registroClinicoBean.consultaId}"/>
+            <f:viewAction action="#{registroClinicoBean.inicializar()}" />
+        </f:metadata>
+        <h:head>
+            <title>Triagem e Sinais Vitais | Centro Médico</title>
+            <h:outputStylesheet library="webjars" name="primeflex/3.3.1/primeflex.min.css" />
+            <h:outputStylesheet name="css/registro_clinico.css" />
+        </h:head>
+
+        <h:body style="background-color: var(--surface-ground); padding: 2rem;">
+
+
+            <h:form id="formRegistro">
+
+                <div class="card shadow-2 border-round p-3 mb-4 surface-card border-left-3 border-primary">
+                    <div class="grid">
+                        <div class="col-12 md:col-4">
+                            <span class="text-secondary block">Paciente</span>
+                            <h:outputText value="#{registroClinicoBean.consulta.paciente.nome}" styleClass="text-xl font-bold" />
+                        </div>
+                        <div class="col-12 md:col-4">
+                            <span class="text-secondary block">Médico Responsável</span>
+                            <h:outputText value="Dr(a). #{registroClinicoBean.consulta.medico.nome}" styleClass="text-xl font-bold" />
+                        </div>
+                        <div class="col-12 md:col-4">
+                            <span class="text-secondary block">Horário da Consulta</span>
+                            <h:outputText value="#{registroClinicoBean.consulta.dataHora}" styleClass="text-xl font-bold">
+                                <f:convertDateTime type="localDateTime" pattern="dd/MM/yyyy HH:mm" />
+                            </h:outputText>
+                        </div>
+                    </div>
+                </div>
+                <p:growl id="msgs" showDetail="true" />
+
+                <div class="card card-triagem surface-card p-4 shadow-2 border-round">
+                    <div class="mb-4">
+                        <h2 class="m-0 text-900">Registro Clínico - Triagem</h2>
+                        <p class="text-secondary m-0">Coleta de dados vitais antes da consulta</p>
+                    </div>
+
+                    <div class="card-paciente-header shadow-1 mb-4">
+                        <div class="flex justify-content-between">
+                            <div>
+                                <i class="pi pi-user-md mr-2"></i>
+                                <h:outputText value="Dr(a). #{medicoBean.medico.nome}" styleClass="font-bold" />
+                            </div>
+                            <div class="text-primary font-bold">
+                                <i class="pi pi-user mr-2"></i>
+                                <h:outputText value="Paciente: #{prontuarioBean.prontuario.paciente.nome}" />
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="grid ui-fluid">
+                        <div class="col-12 md:col-3 field">
+                            <p:outputLabel for="pa" value="Pressão Arterial (ex: 12/8)" styleClass="vital-label" />
+                            <p:inputMask id="pa" value="#{registroClinicoBean.registro.descricao}" 
+                                         mask="99/9" styleClass="input-vital" placeholder="__/_" />
+                        </div>
+
+                        <div class="col-12 md:col-3 field">
+                            <p:outputLabel for="temp" value="Temperatura (°C)" styleClass="vital-label" />
+                            <p:inputNumber id="temp" value="#{triagemBean.triagem.temperatura}" 
+                                           decimalSeparator="." symbol="°C" symbolPosition="s" 
+                                           styleClass="input-vital" />
+                        </div>
+
+                        <div class="col-12 md:col-3 field">
+                            <p:outputLabel for="peso" value="Peso (Kg)" styleClass="vital-label" />
+                            <p:inputNumber id="peso" value="#{triagemBean.triagem.peso}" 
+                                           decimalSeparator="." symbol=" Kg" symbolPosition="s" 
+                                           styleClass="input-vital" />
+                        </div>
+
+                        <div class="col-12 md:col-3 field">
+                            <p:outputLabel for="alt" value="Altura (m)" styleClass="vital-label" />
+                            <p:inputNumber id="alt" value="#{triagemBean.triagem.altura}" 
+                                           decimalSeparator="." placeholder="0.00" 
+                                           styleClass="input-vital" />
+                        </div>
+
+                        <div class="col-12 md:col-3 field">
+                            <p:outputLabel for="oxi" value="Saturação O2 (%)" styleClass="vital-label" />
+                            <p:inputNumber id="oxi" value="#{triagemBean.triagem.pressaoArterial}" 
+                                           symbol="%" symbolPosition="s" maxValue="100" 
+                                           styleClass="input-vital" />
+                        </div>
+
+                        <div class="col-12 field">
+                            <p:outputLabel for="obs" value="Observações do Enfermeiro/Técnico" styleClass="vital-label" />
+                            <p:inputTextarea id="obs" value="#{triagemBean.triagem.observacoes}" 
+                                             rows="3" placeholder="Paciente relata tontura..." />
+                        </div>
+                    </div>
+
+                    <div class="flex justify-content-end mt-4">
+                        <p:commandButton value="Finalizar Triagem" icon="pi pi-check-circle" 
+                                         actionListener="#{registroClinicoBean.salvar()}" 
+                                         update="formRegistro" styleClass="ui-button-primary w-full md:w-auto" />
+                    </div>
+
+                    
+                </div>
+            </h:form>
+        </h:body>
+    </f:view> 
+
+</html>

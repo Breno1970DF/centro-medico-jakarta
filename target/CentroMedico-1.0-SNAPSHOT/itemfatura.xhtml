@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="jakarta.faces.html"
+      xmlns:f="jakarta.faces.core"
+      xmlns:p="http://primefaces.org/ui">
+
+    <h:head>
+        <title>Detalhamento de Fatura | Centro Médico</title>
+        <h:outputStylesheet library="webjars" name="primeflex/3.3.1/primeflex.min.css" />
+        <h:outputStylesheet name="css/itemfatura.css" />
+    </h:head>
+
+    <h:body style="background-color: var(--surface-ground); padding: 1.5rem;">
+        <h:form id="formItems">
+            <p:growl id="msgs" showDetail="true" />
+
+            <div class="surface-card p-4 shadow-2 border-round">
+                <div class="item-fatura-header flex justify-content-between align-items-center">
+
+                    <h:panelGroup rendered="#{itemFaturaBean.faturaSelecionada != null}">
+                        <p:inputText value="#{itemFaturaBean.novoItem.descricao}" />
+                    </h:panelGroup>
+
+                    <h:panelGroup rendered="#{itemFaturaBean.faturaSelecionada == null}">
+                        <div class="ui-messages ui-messages-info">
+                            <span class="ui-messages-info-detail">Selecione uma fatura na tela anterior para gerenciar os itens.</span>
+                        </div>
+                    </h:panelGroup>
+                    <div>
+                        <h2 class="m-0">Itens da Fatura ##{itemFaturaBean.faturaSelecionada.id}</h2>
+                        <p class="text-secondary m-0">Paciente: #{itemFaturaBean.faturaSelecionada.consulta.paciente.nome}</p>
+                    </div>
+                    <div class="total-destaque">
+                        Total: <h:outputText value="#{itemFaturaBean.faturaSelecionada.valorTotal}">
+                            <f:convertNumber type="currency" currencySymbol="R$" />
+                        </h:outputText>
+                    </div>
+                </div>
+
+                <div class="grid ui-fluid mb-4">
+                    <div class="col-12 md:col-6">
+                        <p:outputLabel for="desc" value="Descrição do Serviço" styleClass="font-bold" />
+                        <p:inputText id="desc" value="#{itemFaturaBean.novoItem.descricao}" required="true" 
+                                     placeholder="Ex: Hemograma Completo" />
+                    </div>
+                    <div class="col-12 md:col-3">
+                        <p:outputLabel for="val" value="Valor Unitário" styleClass="font-bold" />
+                        <p:inputNumber id="val" value="#{itemFaturaBean.novoItem.valorTotal}" 
+                                       symbol="R$ " decimalSeparator="," required="true" />
+                    </div>
+                    <div class="col-12 md:col-3 flex align-items-end">
+                        <p:commandButton value="Adicionar Item" icon="pi pi-plus" 
+                                         actionListener="#{itemFaturaBean.adicionar()}" 
+                                         update="dt-itens msgs desc val @parent:formItems" 
+                                         styleClass="ui-button-success" />
+                    </div>
+                </div>
+
+                <p:dataTable id="dt-itens" value="#{itemFaturaBean.itens}" var="item" 
+                             stripedRows="true" size="small">
+
+                    <p:column headerText="Descrição">
+                        #{item.descricao}
+                    </p:column>
+
+                    <p:column headerText="Valor" width="150">
+                        <h:outputText value="#{item.valorUnitario}">
+                            <f:convertNumber type="currency" currencySymbol="R$" />
+                        </h:outputText>
+                    </p:column>
+
+                    <p:column headerText="Ações" width="80" style="text-align: center">
+                        <p:commandButton icon="pi pi-trash" 
+                                         actionListener="#{itemFaturaBean.excluir(item)}"
+                                         update="dt-itens @form:msgs @form" 
+                                         styleClass="ui-button-danger ui-button-flat ui-button-rounded">
+                            <p:confirm header="Confirmação" message="Remover este item?" icon="pi pi-exclamation-triangle" />
+                        </p:commandButton>
+                    </p:column>
+                </p:dataTable>
+            </div>
+
+            <p:confirmDialog global="true" showEffect="fade" hideEffect="fade" responsive="true" width="350">
+                <p:commandButton value="Não" type="button" styleClass="ui-confirmdialog-no ui-button-flat"/>
+                <p:commandButton value="Sim" type="button" styleClass="ui-confirmdialog-yes" />
+            </p:confirmDialog>
+        </h:form>
+    </h:body>
+</html>

@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="jakarta.faces.html"
+      xmlns:f="jakarta.faces.core"
+      xmlns:p="http://primefaces.org/ui"
+      xmlns:ui="jakarta.faces.facelets">
+
+    <h:head>
+        <title>Gestão de Pacientes - Centro Médico</title>
+        <h:outputStylesheet library="webjars" name="primeflex/3.3.1/primeflex.min.css" />
+    </h:head>
+
+    <h:body>
+        <h:form id="formPaciente">
+            <p:growl id="msgs" showDetail="true" skipDetailIfEqualsSummary="true" />
+
+            <div class="card">
+                <p:toolbar>
+                    <p:toolbarGroup>
+                        <p:commandButton value="Novo" icon="pi pi-plus" 
+                                         actionListener="#{pacienteBean.init()}"
+                                         update="manage-paciente-content" 
+                                         oncomplete="PF('managePacienteDialog').show()"
+                                         styleClass="ui-button-success" style="margin-right: .5rem">
+                            <p:resetInput target="manage-paciente-content" />
+                        </p:commandButton>
+                    </p:toolbarGroup>
+                </p:toolbar>
+
+                <p:dataTable id="dt-pacientes" widgetVar="dtPacientes" var="paciente" 
+                             value="#{pacienteBean.pacientes}"
+                             reflow="true" styleClass="mt-2"
+                             paginator="true" rows="10" selectionMode="single"
+                             selection="#{pacienteBean.paciente.nome}" rowKey="#{paciente.id}"
+                             paginatorPosition="bottom">
+
+                    <f:facet name="header">
+                        <div class="flex justify-content-between align-items-center">
+                            <span style="font-weight: bold">PACIENTES</span>
+                            <span class="filter-container ui-input-icon-left">
+                                <i class="pi pi-search"></i>
+                                <p:inputText id="globalFilter" onkeyup="PF('dtPacientes').filter()" placeholder="Pesquisar..." />
+                            </span>
+                        </div>
+                    </f:facet>
+
+                    <p:column headerText="Nome" sortBy="#{paciente.nome}" filterBy="#{paciente.nome}">
+                        <h:outputText value="#{paciente.nome}" />
+                    </p:column>
+
+                    <p:column headerText="CPF">
+                        <h:outputText value="#{paciente.cpf}" />
+                    </p:column>
+
+                    <p:column headerText="Plano de Saúde" sortBy="#{paciente.planoSaude.nomePlano}">
+                        <p:tag styleClass="mr-2" severity="#{paciente.planoSaude != null ? 'info' : 'warning'}" 
+                               value="#{paciente.planoSaude != null ? paciente.planoSaude.nomePlano : 'PARTICULAR'}"/>
+                    </p:column>
+
+                    <p:column exportable="false">
+                        <p:commandButton icon="pi pi-pencil" update=":formPaciente:manage-paciente-content"
+                                         oncomplete="PF('managePacienteDialog').show()"
+                                         styleClass="edit-button rounded-button ui-button-success" process="@this">
+                            <f:setPropertyActionListener value="#{paciente}" target="#{pacienteBean.paciente}" />
+                            <p:resetInput target=":formPaciente:manage-paciente-content" />
+                        </p:commandButton>
+                    </p:column>
+                </p:dataTable>
+            </div>
+
+            <p:dialog header="Detalhes do Paciente" showEffect="fade" modal="true" 
+                      widgetVar="managePacienteDialog" responsive="true">
+                <p:outputPanel id="manage-paciente-content" class="ui-fluid">
+                    <p:outputPanel rendered="#{not empty pacienteBean.paciente}">
+                        <div class="field">
+                            <p:outputLabel for="nome">Nome Completo</p:outputLabel>
+                            <p:inputText id="nome" value="#{pacienteBean.paciente.nome}" required="true" />
+                        </div>
+                        <div class="formgrid grid">
+                            <div class="field col">
+                                <p:outputLabel for="cpf">CPF</p:outputLabel>
+                                <p:inputMask id="cpf" value="#{pacienteBean.paciente.cpf}" mask="999.999.999-99" required="true" />
+                            </div>
+                            <div class="field col">
+                                <p:outputLabel for="nascimento">Data de Nascimento</p:outputLabel>
+                                <p:datePicker id="nascimento" value="#{pacienteBean.paciente.dataNascimento}" showIcon="true" />
+                            </div>
+                        </div>
+                        <div class="field">
+                            <p:outputLabel for="plano">Plano de Saúde (Se houver)</p:outputLabel>
+                            <p:selectOneMenu id="plano" value="#{pacienteBean.paciente.planoSaude}" converter="entityConverter">
+                                <f:selectItem itemLabel="Selecione o Plano" itemValue="#{null}" noSelectionOption="true"/>
+                                <f:selectItems value="#{pacienteBean.paciente}" var="pl" 
+                                               itemLabel="#{pl.nomePlano}" itemValue="#{pl}" />
+                            </p:selectOneMenu>
+                        </div>
+                    </p:outputPanel>
+                </p:outputPanel>
+
+                <f:facet name="footer">
+                    <p:commandButton value="Salvar" icon="pi pi-check" actionListener="#{pacienteBean.salvar()}"
+                                     update="manage-paciente-content msgs dt-pacientes" process="manage-paciente-content @this" />
+                    <p:commandButton value="Cancelar" icon="pi pi-times" onclick="PF('managePacienteDialog').hide()"
+                                     class="ui-button-secondary" type="button" />
+                </f:facet>
+            </p:dialog>
+        </h:form>
+    </h:body>
+</html>

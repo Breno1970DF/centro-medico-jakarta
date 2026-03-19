@@ -1,0 +1,134 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="jakarta.faces.html"
+      xmlns:f="jakarta.faces.core"
+      xmlns:p="http://primefaces.org/ui">
+
+<h:head>
+    <title>Painel de Triagem | Centro Médico</title>
+    <h:outputStylesheet library="webjars" name="primeflex/3.3.1/primeflex.min.css" />
+    <h:outputStylesheet name="css/triagem.css" />
+</h:head>
+
+<h:body style="background-color: #f8fafc; margin: 0; padding: 1.5rem;">
+    <h:form id="formTriagem">
+        <p:growl id="msgs" showDetail="true" />
+
+        <div class="grid">
+            <div class="col-12 lg:col-3">
+                <div class="surface-card p-3 shadow-1 border-round">
+                    <div class="flex align-items-center mb-3">
+                        <i class="pi pi-users text-blue-500 mr-2 text-xl"></i>
+                        <h3 class="m-0">Fila de Espera</h3>
+                    </div>
+                    
+                    <p:dataTable id="dt-espera" value="#{triagemBean.consultasPendentes}" var="c" 
+                                 selectionMode="single" selection="#{triagemBean.consultaSelecionada}" 
+                                 rowKey="#{c.id}" emptyMessage="Fila vazia" scrollable="true" scrollHeight="500">
+                        
+                        <p:ajax event="rowSelect" listener="#{triagemBean.prepararTriagem}" update=":formTriagem:painel-atendimento" />
+
+                        <p:column headerText="Paciente / Horário">
+                            <div class="flex flex-column">
+                                <h:outputText value="#{c.paciente.nome}" styleClass="font-bold" />
+                                <h:outputText value="#{c.dataHora}" styleClass="text-xs text-secondary">
+                                    <f:convertDateTime type="localDateTime" pattern="HH:mm" />
+                                </h:outputText>
+                            </div>
+                        </p:column>
+                    </p:dataTable>
+                </div>
+            </div>
+
+            <div class="col-12 lg:col-9">
+                <p:outputPanel id="painel-atendimento">
+                    <h:panelGroup rendered="#{not empty triagemBean.consultaSelecionada}">
+                        
+                        <div class="header-paciente p-4 shadow-2 mb-3">
+                            <div class="flex justify-content-between align-items-center">
+                                <div>
+                                    <span class="text-sm uppercase opacity-70">Prontuário Aberto</span>
+                                    <h1 class="m-0 font-light">#{triagemBean.consultaSelecionada.paciente.nome}</h1>
+                                    <p class="m-0 mt-2">
+                                        <i class="pi pi-id-card mr-1"></i> CPF: #{triagemBean.consultaSelecionada.paciente.cpf} 
+                                        <i class="pi pi-calendar ml-3 mr-1"></i> Admissão: #{triagemBean.consultaSelecionada.dataHora}
+                                    </p>
+                                </div>
+                                <div class="text-right">
+                                    <p:tag value="EM TRIAGEM" severity="warning" styleClass="px-3 py-2" />
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="grid mb-3">
+                            <div class="col-12 md:col-4">
+                                <div class="vital-card alerta-normal shadow-1">
+                                    <span class="vital-label">Pressão Arterial</span>
+                                    <p:inputMask id="pa" value="#{triagemBean.triagem.pressaoArterial}" 
+                                                 mask="99/99" placeholder="12/08" required="true"
+                                                 styleClass="text-2xl font-bold border-none p-0 mt-2 bg-transparent" />
+                                </div>
+                            </div>
+                            
+                            <div class="col-12 md:col-4">
+                                <div class="vital-card shadow-1">
+                                    <span class="vital-label">Temperatura (°C)</span>
+                                    <p:inputNumber id="temp" value="#{triagemBean.triagem.temperatura}" 
+                                                   decimalSeparator="," symbol="°C" symbolPosition="s"
+                                                   inputStyleClass="text-2xl font-bold border-none p-0 mt-2 bg-transparent" />
+                                </div>
+                            </div>
+
+                            <div class="col-12 md:col-4">
+                                <div class="vital-card shadow-1">
+                                    <span class="vital-label">Peso (Kg)</span>
+                                    <p:inputNumber id="peso" value="#{triagemBean.triagem.peso}" 
+                                                   decimalSeparator="," symbol="kg" symbolPosition="s"
+                                                   inputStyleClass="text-2xl font-bold border-none p-0 mt-2 bg-transparent" />
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="surface-card p-4 shadow-1 border-round">
+                            <div class="grid ui-fluid">
+                                <div class="col-12 field">
+                                    <p:outputLabel for="enf" value="Enfermeiro(a) Responsável" styleClass="font-bold mb-2 block" />
+                                    <p:selectOneMenu id="enf" value="#{triagemBean.idEnfermeiroLogado}" required="true">
+                                        <f:selectItem itemLabel="Selecione..." itemValue="" />
+                                        <f:selectItems value="#{triagemBean.enfermeirosAtivos}" var="e" 
+                                                       itemLabel="#{e.nome} (#{e.registroProfissional})" itemValue="#{e.id}" />
+                                    </p:selectOneMenu>
+                                </div>
+
+                                <div class="col-12 field">
+                                    <p:outputLabel for="obs" value="Queixa Principal e Sintomas" styleClass="font-bold mb-2 block" />
+                                    <p:inputTextarea id="obs" value="#{triagemBean.triagem.observacoes}" rows="5" 
+                                                     placeholder="Descreva detalhadamente o que o paciente relata..." />
+                                </div>
+                            </div>
+
+                            <div class="flex justify-content-end mt-4 gap-3">
+                                <p:commandButton value="Cancelar" icon="pi pi-times" action="#{triagemBean.cancelar}"
+                                                 update="formTriagem" styleClass="ui-button-flat ui-button-plain" />
+                                
+                                <p:commandButton value="Finalizar Atendimento" icon="pi pi-check" 
+                                                 actionListener="#{triagemBean.salvar}" 
+                                                 update="formTriagem" styleClass="ui-button-success px-4" />
+                            </div>
+                        </div>
+                    </h:panelGroup>
+
+                    <h:panelGroup rendered="#{empty triagemBean.consultaSelecionada}">
+                        <div class="flex flex-column align-items-center justify-content-center h-full surface-card shadow-1 border-round p-8">
+                            <i class="pi pi-inbox text-blue-100 text-8xl mb-4"></i>
+                            <h2 class="text-secondary font-light">Selecione um paciente para iniciar</h2>
+                            <p class="text-secondary">Os sinais vitais registrados aqui guiarão o atendimento médico.</p>
+                        </div>
+                    </h:panelGroup>
+                </p:outputPanel>
+            </div>
+        </div>
+    </h:form>
+</h:body>
+</html>

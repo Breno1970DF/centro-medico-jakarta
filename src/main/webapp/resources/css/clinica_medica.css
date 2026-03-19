@@ -1,0 +1,23 @@
+/* Remove bordas padrão do DataView para um visual mais limpo */
+.ui-dataview, .ui-dataview-content {
+    background: transparent !important;
+    border: none !important;
+}
+
+/* Garante que os cards tenham a mesma altura */
+.card-atendimento {
+    height: 100%;
+    min-height: 220px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.valor-badge {
+    background: #e0f2fe;
+    color: #0369a1;
+    padding: 2px 10px;
+    border-radius: 12px;
+    font-size: 0.75rem;
+    font-weight: 800;
+}

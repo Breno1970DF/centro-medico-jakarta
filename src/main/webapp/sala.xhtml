@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="jakarta.faces.html"
+      xmlns:f="jakarta.faces.core"
+      xmlns:p="http://primefaces.org/ui">
+
+<h:head>
+    <title>Gestão de Salas | Centro Médico</title>
+    <h:outputStylesheet library="webjars" name="primeflex/3.3.1/primeflex.min.css" />
+    <h:outputStylesheet name="css/sala.css" />
+</h:head>
+
+<h:body style="background-color: var(--surface-ground); padding: 2rem;">
+    <h:form id="formSala">
+        <p:growl id="msgs" showDetail="true" />
+
+        <div class="card card-sala surface-card p-4 shadow-2 border-round">
+            <div class="flex justify-content-between align-items-center mb-4">
+                <div>
+                    <h2 class="m-0 text-800">Infraestrutura: Salas e Consultórios</h2>
+                    <p class="text-secondary m-0">Gerencie a disponibilidade física da unidade</p>
+                </div>
+                <p:commandButton value="Cadastrar Sala" icon="pi pi-map-marker" 
+                                 actionListener="#{salaBean.novo()}" 
+                                 oncomplete="PF('dlgSala').show()" update=":formSala:dlg-cont"
+                                 styleClass="ui-button-help shadow-2" />
+            </div>
+
+            <p:dataTable id="dt-salas" value="#{salaBean.salas}" var="s" 
+                         stripedRows="true" paginator="true" rows="10">
+                
+                <p:column headerText="Número" width="100" style="text-align: center" sortBy="#{s.numero}">
+                    <span class="sala-badge">#{s.numero}</span>
+                </p:column>
+
+                <p:column headerText="Identificação / Nome" sortBy="#{s.tipo}">
+                    <h:outputText value="#{s.tipo}" styleClass="font-bold" />
+                </p:column>
+
+                <p:column headerText="Tipo" sortBy="#{s.tipo}">
+                    <i class="pi pi-tag sala-tipo-icon"></i>
+                    <h:outputText value="#{s.tipo}" />
+                </p:column>
+
+                <p:column headerText="Ações" width="100" style="text-align: center">
+                    <p:commandButton icon="pi pi-pencil" styleClass="ui-button-flat ui-button-rounded ui-button-help"
+                                     actionListener="#{salaBean.prepararEdicao(s)}"
+                                     update=":formSala:dlg-cont" oncomplete="PF('dlgSala').show()" />
+                </p:column>
+            </p:dataTable>
+        </div>
+
+        <p:dialog header="Detalhes da Sala" widgetVar="dlgSala" modal="true" responsive="true" width="400">
+            <p:outputPanel id="dlg-cont" class="ui-fluid">
+                <div class="field mb-3">
+                    <p:outputLabel for="num" value="Número da Sala" styleClass="font-bold" />
+                    <p:inputNumber id="num" value="#{salaBean.sala.numero}" decimalPlaces="0" required="true" />
+                </div>
+
+                <div class="field mb-3">
+                    <p:outputLabel for="capacidade" value="Capacidade" styleClass="font-bold" />
+                    <p:inputNumber id="capacidade" value="#{salaBean.sala.capacidade}" required="true" />
+                </div>
+                
+                <div class="field col-12 md:col-6">
+                        <label>Tipo Sala</label>
+                        <p:selectOneMenu value="#{salaBean.sala.tipo}">
+                            <f:selectItem itemLabel="Selecione..." itemValue="#{null}" noSelectionOption="true"/>
+                            <f:selectItems value="#{salaBean.statusList}" var="s"
+                                           itemLabel="#{s}"
+                                           itemValue="#{s}" />
+                        </p:selectOneMenu>
+                    </div>
+
+
+                
+            </p:outputPanel>
+
+            <f:facet name="footer">
+                <p:commandButton value="Salvar" icon="pi pi-save" 
+                                 actionListener="#{salaBean.salvar()}" 
+                                 update="dt-salas msgs dlg-cont" 
+                                 oncomplete="if(!args.validationFailed) PF('dlgSala').hide()" 
+                                 styleClass="ui-button-help" />
+            </f:facet>
+        </p:dialog>
+    </h:form>
+</h:body>
+</html>

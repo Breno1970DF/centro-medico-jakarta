@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="jakarta.faces.html"
+      xmlns:f="jakarta.faces.core"
+      xmlns:p="http://primefaces.org/ui"
+      xmlns:ui="jakarta.faces.facelets">
+
+<h:head>
+    <title>Gestão do Corpo Clínico</title>
+    <h:outputStylesheet library="webjars" name="primeflex/3.3.1/primeflex.min.css" />
+</h:head>
+
+<h:body style="background-color: var(--surface-ground); padding: 2rem;">
+    <h:form id="formClinico">
+        <p:growl id="msgs" showDetail="true" />
+
+        <div class="card shadow-2">
+            <p:dataTable value="#{corpoClinicoBean.profissionais}" var="c" 
+                         paginator="true" rows="10" rowKey="#{c.id}">
+                
+                <f:facet name="header">Profissionais de Saúde Registrados</f:facet>
+
+                <p:column headerText="Nome">
+                    <h:outputText value="#{c.nome}" />
+                </p:column>
+
+                <p:column headerText="Registro (CRM/COREN)">
+                    <p:tag value="#{c.registroProfissional}" severity="info" />
+                </p:column>
+
+                <p:column headerText="Especialidades">
+                    <h:outputText value="#{c.especialidades.size()} especialidade(s)" />
+                </p:column>
+
+                <p:column headerText="Ações" style="width: 6rem; text-align: center">
+                    <p:commandButton icon="pi pi-user-edit" update=":formClinico:diag-clinico"
+                                     oncomplete="PF('dlgClinico').show()"
+                                     styleClass="rounded-button ui-button-help" process="@this">
+                        <f:setPropertyActionListener value="#{c}" target="#{corpoClinicoBean.selecionado}" />
+                    </p:commandButton>
+                </p:column>
+            </p:dataTable>
+        </div>
+
+        <p:dialog header="Editar Especialidades e Registro" widgetVar="dlgClinico" 
+                  modal="true" width="500" responsive="true">
+            <p:outputPanel id="diag-clinico" class="ui-fluid" rendered="#{not empty corpoClinicoBean.selecionado}">
+                
+                <div class="field mb-3">
+                    <p:outputLabel for="reg">Registro Profissional</p:outputLabel>
+                    <p:inputText id="reg" value="#{corpoClinicoBean.selecionado.registroProfissional}" required="true" />
+                </div>
+
+                <div class="field">
+                    <p:outputLabel>Adicionar Especialidade</p:outputLabel>
+                    <div class="flex">
+                        <p:inputText value="#{corpoClinicoBean.novaEspecialidade}" placeholder="Ex: Cardiologia" />
+                        <p:commandButton icon="pi pi-plus" action="#{corpoClinicoBean.adicionarEspecialidade}" 
+                                         update="list-esp" process="@parent" styleClass="ml-2" />
+                    </div>
+                </div>
+
+                <p:outputPanel id="list-esp" class="mt-3">
+                    <ui:repeat value="#{corpoClinicoBean.selecionado.especialidades}" var="esp">
+                        <p:chip label="#{esp}" removable="true" class="mr-2 mb-2">
+                            <p:ajax event="close" listener="#{corpoClinicoBean.removerEspecialidade(esp)}" />
+                        </p:chip>
+                    </ui:repeat>
+                </p:outputPanel>
+
+            </p:outputPanel>
+
+            <f:facet name="footer">
+                <p:commandButton value="Salvar Alterações" icon="pi pi-save" 
+                                 actionListener="#{corpoClinicoBean.salvar()}" 
+                                 update="formClinico" oncomplete="PF('dlgClinico').hide()" />
+            </f:facet>
+        </p:dialog>
+    </h:form>
+</h:body>
+</html>

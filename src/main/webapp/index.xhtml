@@ -1,0 +1,309 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="jakarta.faces.html"
+      xmlns:f="jakarta.faces.core"
+      xmlns:p="http://primefaces.org/ui"
+      xmlns:ui="jakarta.faces.facelets">
+
+    <h:head>
+        <title>Centro Médico - Dashboard Principal</title>
+        <h:outputStylesheet library="webjars" name="primeflex/3.3.1/primeflex.min.css" />
+
+        <style>
+            body {
+                background-color: var(--surface-ground);
+                font-family: var(--font-family);
+                margin: 0;
+                padding: 2rem;
+            }
+            .dashboard-header {
+                margin-bottom: 2rem;
+                text-align: center;
+            }
+            .card-menu {
+                transition: transform 0.2s, box-shadow 0.2s;
+                cursor: pointer;
+                height: 100%;
+            }
+            .card-menu:hover {
+                transform: translateY(-5px);
+                box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+            }
+            .icon-container {
+                font-size: 3rem;
+                margin-bottom: 1rem;
+                color: var(--primary-color);
+            }
+        </style>
+    </h:head>
+
+    <h:body>
+        <div class="dashboard-header">
+            <h:graphicImage name="logo_clinica.png" library="images" alt="Logo Clínica" width="150" rendered="false"/>
+            <h1 class="text-900 m-0">Sistema de Gestão Clínica</h1>
+            <p class="text-600 mt-1 mb-4">Bem-vindo ao Centro Médico Integrado</p>
+        </div>
+
+        <div class="grid justify-content-center">
+
+            <div class="col-12 md:col-6 lg:col-3 p-3">
+                <p:card styleClass="card-menu text-center shadow-2">
+                    <div class="icon-container">
+                        <i class="pi pi-calendar-times"></i>
+                    </div>
+                    <div class="text-xl font-bold text-900 mb-2">Agenda</div>
+                    <p class="text-600 mb-4 line-height-3">Agendar, visualizar e finalizar consultas médicas.</p>
+                    <p:linkButton outcome="consulta.xhtml" value="Acessar Agenda" 
+                                  styleClass="ui-button-raised ui-button-primary w-full" 
+                                  icon="pi pi-external-link" />
+                </p:card>
+            </div>
+
+            <div class="col-12 md:col-6 lg:col-3 p-3">
+                <p:card styleClass="card-menu text-center shadow-2">
+                    <div class="icon-container">
+                        <i class="pi pi-users text-green-500"></i>
+                    </div>
+                    <div class="text-xl font-bold text-900 mb-2">Pacientes</div>
+                    <p class="text-600 mb-4 line-height-3">Gerenciar cadastro e histórico dos pacientes.</p>
+                    <p:linkButton outcome="pacientes.xhtml" value="Gerenciar" 
+                                  styleClass="ui-button-raised ui-button-success w-full" 
+                                  icon="pi pi-user-plus" />
+                </p:card>
+            </div>
+
+            <div class="col-12 md:col-6 lg:col-3 p-3">
+                <p:card styleClass="card-menu text-center shadow-2">
+                    <div class="icon-container">
+                        <i class="pi pi-id-card text-blue-500"></i>
+                    </div>
+                    <div class="text-xl font-bold text-900 mb-2">Médicos</div>
+                    <p class="text-600 mb-4 line-height-3">Cadastro de profissionais, CRMs e especialidades.</p>
+                    <p:linkButton outcome="medico.xhtml" value="Ver Profissionais" 
+                                  styleClass="ui-button-raised ui-button-info w-full" 
+                                  icon="pi pi-briefcase" />
+                </p:card>
+            </div>
+
+
+            <div class="col-12 md:col-6 lg:col-3 p-3">
+                <p:card styleClass="card-menu text-center shadow-2">
+                    <div class="icon-container">
+                        <i class="pi pi-users text-green-500"></i>
+                    </div>
+                    <div class="text-xl font-bold text-900 mb-2">Funcionarios</div>
+                    <p class="text-600 mb-4 line-height-3">Cadastrar Atualizar Gerenciar e Remover</p>
+                    <p:linkButton outcome="funcionario.xhtml" value="Gerenciar" 
+                                  styleClass="ui-button-raised ui-button-success w-full" 
+                                  icon="pi pi-user-plus" />
+                </p:card>
+            </div>
+            
+            <div class="col-12 md:col-6 lg:col-3 p-3">
+                <p:card styleClass="card-menu text-center shadow-2">
+                    <div class="icon-container">
+                        <i class="pi pi-users text-green-500"></i>
+                    </div>
+                    <div class="text-xl font-bold text-900 mb-2">Triagem</div>
+                    <p class="text-600 mb-4 line-height-3">Cadastrar Atualizar Gerenciar e Remover</p>
+                    <p:linkButton outcome="triagem.xhtml" value="Gerenciar" 
+                                  styleClass="ui-button-raised ui-button-success w-full" 
+                                  icon="pi pi-user-plus" />
+                </p:card>
+            </div>
+
+
+            <div class="col-12 md:col-6 lg:col-3 p-3">
+                <p:card styleClass="card-menu text-center shadow-2">
+                    <div class="icon-container">
+                        <i class="pi pi-money-bill text-yellow-500"></i>
+                    </div>
+                    <div class="text-xl font-bold text-900 mb-2">Enfermeiros</div>
+                    <p class="text-600 mb-4 line-height-3">Enfermeiros Cadastrados Atualizar</p>
+                    <p:linkButton outcome="enfermeiro.xhtml" value="Cadastrar" 
+                                  styleClass="ui-button-raised ui-button-warning w-full" 
+                                  icon="pi pi-cog" />
+                </p:card>
+            </div>
+
+            <div class="col-12 md:col-6 lg:col-3 p-3">
+                <p:card styleClass="card-menu text-center shadow-2">
+                    <div class="icon-container">
+                        <i class="pi pi-money-bill text-yellow-500"></i>
+                    </div>
+                    <div class="text-xl font-bold text-900 mb-2">Plano Saúde</div>
+                    <p class="text-600 mb-4 line-height-3">Configurar planos e tabelas de preço.</p>
+                    <p:linkButton outcome="planosaude.xhtml" value="Configurar" 
+                                  styleClass="ui-button-raised ui-button-warning w-full" 
+                                  icon="pi pi-cog" />
+                </p:card>
+            </div>
+            
+            <div class="col-12 md:col-6 lg:col-3 p-3">
+                <p:card styleClass="card-menu text-center shadow-2">
+                    <div class="icon-container">
+                        <i class="pi pi-users text-green-500"></i>
+                    </div>
+                    <div class="text-xl font-bold text-900 mb-2">Corpo Clinico</div>
+                    <p class="text-600 mb-4 line-height-3">Cadastrar Atualizar Gerenciar e Remover</p>
+                    <p:linkButton outcome="corpoclinico.xhtml" value="Gerenciar" 
+                                  styleClass="ui-button-raised ui-button-success w-full" 
+                                  icon="pi pi-user-plus" />
+                </p:card>
+            </div>
+            
+            <div class="col-12 md:col-6 lg:col-3 p-3">
+                <p:card styleClass="card-menu text-center shadow-2">
+                    <div class="icon-container">
+                        <i class="pi pi-users text-green-500"></i>
+                    </div>
+                    <div class="text-xl font-bold text-900 mb-2">Administrativo</div>
+                    <p class="text-600 mb-4 line-height-3">Cadastrar Atualizar Gerenciar e Remover</p>
+                    <p:linkButton outcome="admin.xhtml" value="Gerenciar" 
+                                  styleClass="ui-button-raised ui-button-success w-full" 
+                                  icon="pi pi-user-plus" />
+                </p:card>
+            </div>
+
+
+            <div class="col-12 md:col-6 lg:col-3 p-3">
+                <p:card styleClass="card-menu text-center shadow-2">
+                    <div class="icon-container">
+                        <i class="pi pi-users text-green-500"></i>
+                    </div>
+                    <div class="text-xl font-bold text-900 mb-2">Recepção</div>
+                    <p class="text-600 mb-4 line-height-3">Cadastrar Atualizar Gerenciar e Remover</p>
+                    <p:linkButton outcome="recepcionista.xhtml" value="Recepcionista" 
+                                  styleClass="ui-button-raised ui-button-success w-full" 
+                                  icon="pi pi-user-plus" />
+                </p:card>
+            </div>
+
+            <div class="col-12 md:col-6 lg:col-3 p-3">
+                <p:card styleClass="card-menu text-center shadow-2">
+                    <div class="icon-container">
+                        <i class="pi pi-users text-green-500"></i>
+                    </div>
+                    <div class="text-xl font-bold text-900 mb-2">Fatura</div>
+                    <p class="text-600 mb-4 line-height-3">Lançar Atualizar Gerenciar e Remover</p>
+                    <p:linkButton outcome="fatura.xhtml" value="Fatura" 
+                                  styleClass="ui-button-raised ui-button-success w-full" 
+                                  icon="pi pi-user-plus" />
+                </p:card>
+            </div>
+            
+            <div class="col-12 md:col-6 lg:col-3 p-3">
+                <p:card styleClass="card-menu text-center shadow-2">
+                    <div class="icon-container">
+                        <i class="pi pi-users text-green-500"></i>
+                    </div>
+                    <div class="text-xl font-bold text-900 mb-2">ItemFatura</div>
+                    <p class="text-600 mb-4 line-height-3">Lançar Atualizar Gerenciar e Remover</p>
+                    <p:linkButton outcome="itemfatura.xhtml" value="ItemFatura" 
+                                  styleClass="ui-button-raised ui-button-success w-full" 
+                                  icon="pi pi-user-plus" />
+                </p:card>
+            </div>
+            
+            <div class="col-12 md:col-6 lg:col-3 p-3">
+                <p:card styleClass="card-menu text-center shadow-2">
+                    <div class="icon-container">
+                        <i class="pi pi-users text-green-500"></i>
+                    </div>
+                    <div class="text-xl font-bold text-900 mb-2">Salas</div>
+                    <p class="text-600 mb-4 line-height-3">Lançar Atualizar Gerenciar e Remover</p>
+                    <p:linkButton outcome="sala.xhtml" value="Salas" 
+                                  styleClass="ui-button-raised ui-button-success w-full" 
+                                  icon="pi pi-user-plus" />
+                </p:card>
+            </div>
+            
+            <div class="col-12 md:col-6 lg:col-3 p-3">
+                <p:card styleClass="card-menu text-center shadow-2">
+                    <div class="icon-container">
+                        <i class="pi pi-users text-green-500"></i>
+                    </div>
+                    <div class="text-xl font-bold text-900 mb-2">Equipamentos</div>
+                    <p class="text-600 mb-4 line-height-3">Lançar Atualizar Gerenciar e Remover</p>
+                    <p:linkButton outcome="equipamento.xhtml" value="Equipamentos" 
+                                  styleClass="ui-button-raised ui-button-success w-full" 
+                                  icon="pi pi-user-plus" />
+                </p:card>
+            </div>
+            
+            <div class="col-12 md:col-6 lg:col-3 p-3">
+                <p:card styleClass="card-menu text-center shadow-2">
+                    <div class="icon-container">
+                        <i class="pi pi-users text-green-500"></i>
+                    </div>
+                    <div class="text-xl font-bold text-900 mb-2">Prontuario</div>
+                    <p class="text-600 mb-4 line-height-3">Lançar Atualizar Gerenciar e Remover</p>
+                    <p:linkButton outcome="prontuario.xhtml" value="Prontuario" 
+                                  styleClass="ui-button-raised ui-button-success w-full" 
+                                  icon="pi pi-user-plus" />
+                </p:card>
+            </div>
+            
+            <div class="col-12 md:col-6 lg:col-3 p-3">
+                <p:card styleClass="card-menu text-center shadow-2">
+                    <div class="icon-container">
+                        <i class="pi pi-users text-green-500"></i>
+                    </div>
+                    <div class="text-xl font-bold text-900 mb-2">Registro Clinico</div>
+                    <p class="text-600 mb-4 line-height-3">Lançar Atualizar Gerenciar e Remover</p>
+                    <p:linkButton outcome="registroClinico.xhtml" value="Registro/Clinico" 
+                                  styleClass="ui-button-raised ui-button-success w-full" 
+                                  icon="pi pi-user-plus" />
+                </p:card>
+            </div>
+            
+            <div class="col-12 md:col-6 lg:col-3 p-3">
+                <p:card styleClass="card-menu text-center shadow-2">
+                    <div class="icon-container">
+                        <i class="pi pi-users text-green-500"></i>
+                    </div>
+                    <div class="text-xl font-bold text-900 mb-2">Tipo Exame</div>
+                    <p class="text-600 mb-4 line-height-3">Lançar Atualizar Gerenciar e Remover</p>
+                    <p:linkButton outcome="tipoExame.xhtml" value="Tipo/exame" 
+                                  styleClass="ui-button-raised ui-button-success w-full" 
+                                  icon="pi pi-user-plus" />
+                </p:card>
+            </div>
+            
+            <div class="col-12 md:col-6 lg:col-3 p-3">
+                <p:card styleClass="card-menu text-center shadow-2">
+                    <div class="icon-container">
+                        <i class="pi pi-users text-green-500"></i>
+                    </div>
+                    <div class="text-xl font-bold text-900 mb-2">Pedido de Exame</div>
+                    <p class="text-600 mb-4 line-height-3">Lançar Atualizar Gerenciar e Remover</p>
+                    <p:linkButton outcome="pedidoExame.xhtml" value="Pedido/Exame" 
+                                  styleClass="ui-button-raised ui-button-success w-full" 
+                                  icon="pi pi-user-plus" />
+                </p:card>
+            </div>
+            
+            <div class="col-12 md:col-6 lg:col-3 p-3">
+                <p:card styleClass="card-menu text-center shadow-2">
+                    <div class="icon-container">
+                        <i class="pi pi-users text-green-500"></i>
+                    </div>
+                    <div class="text-xl font-bold text-900 mb-2">Clinica Medica</div>
+                    <p class="text-600 mb-4 line-height-3">Lançar Atualizar Gerenciar e Remover</p>
+                    <p:linkButton outcome="clinicaMedica.xhtml" value="Clinica/Consulta" 
+                                  styleClass="ui-button-raised ui-button-success w-full" 
+                                  icon="pi pi-user-plus" />
+                </p:card>
+            </div>
+
+
+
+        </div>
+
+        <div class="text-center mt-5 pt-3 border-top-1 border-300">
+            <p class="text-500 text-sm">© 2024 Centro Médico Integrado - Sistema de Gestão Interna</p>
+        </div>
+
+    </h:body>
+</html>
